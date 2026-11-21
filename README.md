@@ -21,7 +21,7 @@ Team Name & ID:
 8.Mohamed Mostafa, 19009144
 
 Problem:
-University students struggle in their University Life
+University students struggle to organize their academic University life, discover campus events, manage daily expenses, and arrange transportation. These tasks are spread across different platforms, which makes student life disorganized. 
 
 Concept & purpose:
 UniMate is an all-in-one web platform designed to make university life easier by bringing essential student services together in one place
