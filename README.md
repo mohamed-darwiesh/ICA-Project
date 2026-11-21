@@ -4,7 +4,7 @@ UniMate
 
 Team Name & ID: 
 
-1.Lara Rafik,
+1.Lara Rafik, 19004464
 
 2.Lobna Ahmed, 19009622
 
@@ -31,7 +31,7 @@ UniMate is an all-in-one web platform designed to make university life easier by
 
 Features and owners:
 
-Study Planner | Lara Rafik | 
+Study Planner | Lara Rafik | 19004464
 
 budget tracker | Lobna Ahmed | 19009622
 
