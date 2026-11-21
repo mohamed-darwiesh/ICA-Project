@@ -48,4 +48,5 @@ Study Spots Finder | Ahmed Diaa | 19009517
 Student Marketplace | Mohamed Mostafa | 19009144
 
 Wireframes:
+
 Figma Link: https://www.figma.com/design/7blCA0W8cFeOukCoXlkPHA/Untitled?node-id=0-1&t=tgX7WsYuLcqXODlL-1
