@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <!-- Shows characters like the bullet correctly -->
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <!-- Makes the page fit phone screens -->
+        <title>Campus Marketplace - Business Statistics Textbook</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+    
+       
+        <div class="phone">
+            <header class="top">
+                <button class="icon-btn" type="button" aria-label="Profile" id="profileBtn">
+                    <svg class="person-icon" viewBox="0 0 28 34" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="14" cy="8" r="6.2"/>
+                        <path d="M3 32v-3.2c0-6 4.7-9.2 11-9.2s11 3.2 11 9.2V32z"/>
+                    </svg>
+                </button>
+                <div class="top-right">
+                    <button class="icon-btn" type="button" aria-label="Notifications">
+                        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M7 19.5h14c-1.5-2-2-3.2-2-7.5a5 5 0 0 0-10 0c0 4.3-.5 5.5-2 7.5Z"/>
+                            <path d="M11 22c.6 1.5 1.4 2 3 2s2.4-.5 3-2"/>
+                        </svg>
+                    </button>
+                    <button class="icon-btn" type="button" aria-label="Search">
+                        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="m19 19 7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+            <div class="background" inert>
+                <!--inert make everything not making actions-->
+                <div class="toolbar">
+                    <input type="text" placeholder="Search">
+                    <button class="btn">+ Sell</button>
+                </div>
+                <div class="item">
+                    <!-- The chosen item; the empty parts are filled in by details.js -->
+                    <img id="bg-photo" src="" alt="">
+                    <h2 id="bg-name"></h2>
+                    <p>New listing</p>
+                    <p><em id="bg-condition"></em></p>
+                    <p><b id="bg-price"></b></p>
+                </div>
+            </div>
+            <div class="model">
+                <a class="close" href="buy.html" aria-label="Close">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
+                </a>
+                <div class="model-body">
+                    <img id="pop-photo" src="" alt="">
+                    <div class="model-info">
+                        <p class="label">Condition</p>
+                        <span class="tag" id="pop-condition"></span>
+                        <p class="label">Price</p>
+                        <h1 id="pop-price"></h1>
+                    </div>
+                </div>
+                <hr>
+                <!-- Separator line -->
+
+                <form action="buy.html">
+                    <!-- Form: submitting it opens buy.html (replace with your real order page later) -->
+                    <button class="btn buy" type="submit">Buy</button>
+                    <!-- Action 2 - wide Buy button -->
+                </form>
+            </div>
+            <div id="success" class="success hidden">
+                <div class="success-box">
+                    <div class="success-circle">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                        <!-- Check mark icon -->
+                    </div>
+                    <h2>Item bought!</h2>
+                    <p>Thank you for your purchase.</p>
+                    <a class="btn" href="buy.html">OK</a>
+                    <!-- OK returns to the marketplace -->
+                </div>
+            </div>
+            <nav class="bottom-nav" aria-label="Main navigation">
+                <button class="icon-btn" type="button" id="homeBtn" aria-label="Home"><svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m4 16 15-12 15 12v18H23V23h-8v11H4z"/></svg></button>
+                <button class="icon-btn" type="button" aria-label="Calendar"><svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="7" width="28" height="27" rx="3"/><path d="M12 3v8m14-8v8M5 14h28M12 20h3m7 0h3m-13 7h3m7 0h3"/></svg></button>
+                <button class="icon-btn" type="button" aria-label="Messages"><svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m34 5-13 29-5-13L3 15z"/><path d="M16 21 34 5"/></svg></button>
+                <button class="icon-btn" type="button" aria-label="Explore"><svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="17" cy="17" r="13"/><path d="m27 27 8 8"/></svg></button>
+            </nav>
+        </div>
+        <script src="details.js"></script>
+        <script src="purchase.js"></script>
+        <script src="navigation.js"></script>
+    </body>
+</html>
