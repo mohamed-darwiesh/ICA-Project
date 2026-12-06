@@ -109,6 +109,7 @@ body {
   margin: 20px auto;                       /* centered on the screen */
   background: #f5f5f5;                     /* her page color */
   border-radius: 24px;                     /* rounded phone corners */
+  clip-path: inset(0 round 24px);          /* cuts the page to a rounded shape, even the gradient background */
   overflow-y: auto;                        /* the page scrolls inside the phone */
   scrollbar-width: none;                   /* hide scrollbar (Firefox) */
   transform: translateZ(0);                /* keeps her popups inside the phone */
