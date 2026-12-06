@@ -15,9 +15,18 @@ body {  color: var(--navy); }
 
 
 .app {
-  width: 100%; max-width: 390px; margin: 0 auto;
-  padding: 16px 20px; display: flex; flex-direction: column; gap: 18px;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 83px 20px 100px;   /* top = top bar height, bottom = bottom bar space */
+  overflow-y: auto;           /* only this part scrolls */
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
+.app::-webkit-scrollbar { display: none; }
 
 h1 { font-size: 28px; }
 .tagline, .label, .sub { font-size: 13px; color: var(--gray); }
@@ -88,10 +97,7 @@ h1 { font-size: 28px; }
 .error { color: var(--red); font-size: 13px; }
 .hidden { display: none; }
 
-/* phone */
-@media (max-width: 600px) {
-  .app { padding: 16px; }
-}
+
 /* budget notification */
 .alert {
   border-radius: 14px; padding: 12px 16px;
@@ -99,16 +105,16 @@ h1 { font-size: 28px; }
 }
 .alert.warning { background: #fff4d6; color: #8a5a00; }
 .alert.danger  { background: #fde2e1; color: var(--red); }
-/* phone frame: the page itself becomes the phone */
-html { background: #222; }                 /* dark area around the phone */
+/* phone frame */
+html { background: #222; }
+
 body {
-  width: 360px;                            /* phone width */
-  height: 780px;                           /* phone height */
-  margin: 20px auto;                       /* centered on the screen */
-  background: #f5f5f5;                     /* her page color */
-  border-radius: 24px;                     /* rounded phone corners */
-  overflow-y: auto;                        /* the page scrolls inside the phone */
-  scrollbar-width: none;                   /* hide scrollbar (Firefox) */
-  transform: translateZ(0);                /* keeps her popups inside the phone */
+  width: 360px;
+  height: calc(100vh - 40px);
+  margin: 20px auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  transform: translateZ(0);
 }
-body::-webkit-scrollbar { display: none; } /* hide scrollbar (Chrom
