@@ -99,3 +99,18 @@ h1 { font-size: 28px; }
 }
 .alert.warning { background: #fff4d6; color: #8a5a00; }
 .alert.danger  { background: #fde2e1; color: var(--red); }
+
+
+/* phone frame: the page itself becomes the phone */
+html { background: #222; }                 /* dark area around the phone */
+body {
+  width: 360px;                            /* phone width */
+  height: 780px;                           /* phone height */
+  margin: 20px auto;                       /* centered on the screen */
+  background: #f5f5f5;                     /* her page color */
+  border-radius: 24px;                     /* rounded phone corners */
+  overflow-y: auto;                        /* the page scrolls inside the phone */
+  scrollbar-width: none;                   /* hide scrollbar (Firefox) */
+  transform: translateZ(0);                /* keeps her popups inside the phone */
+}
+body::-webkit-scrollbar { display: none; } /* hide scrollbar (Chrome, Edge, Safari) */
