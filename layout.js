@@ -57,7 +57,7 @@ document.body.insertAdjacentHTML("afterbegin", topBar);
 document.body.insertAdjacentHTML("beforeend", bottomBar);
 
 document.getElementById("homeBtn").addEventListener("click", function () {
-  window.location.href = "index.html";
+  window.location.href = "home.html";
 });
 
 document.getElementById("profileBtn").addEventListener("click", function () {
