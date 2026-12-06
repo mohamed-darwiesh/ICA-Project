@@ -1,0 +1,73 @@
+/* General icon button styling */
+.icon-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #05090e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.top .icon-btn, .bottom-nav .icon-btn { color: #05090e; }
+
+/* page background + space so content isn't hidden behind the bars */
+body {
+  padding-top: 83px;
+  padding-bottom: 100px;
+  background: linear-gradient(180deg, #d6e6f5 0%, #e8f3ee 100%) fixed;
+}
+
+/* TOP BAR (now fixed, stays in place) */
+.top {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  z-index: 50;
+  background: #d6e6f5;
+  height: 83px;
+  padding: 13px 17px 0 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.person-icon { width: 29px; height: 34px; }
+
+.top-right {
+  width: 126px;
+  height: 42px;
+  margin-top: -1px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.top-right svg { width: 27px; height: 27px; }
+
+/* BOTTOM BAR (now solid, not transparent) */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  height: 80px;
+  bottom: 0;
+  z-index: 50;
+  border-top: 1px solid rgba(255,255,255,.85);
+  border-radius: 28px 28px 0 0;
+  background: #d6e6f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 12px;
+}
+
+.bottom-nav button { width: 48px; height: 48px; }
+.bottom-nav svg { width: 37px; height: 37px; }
