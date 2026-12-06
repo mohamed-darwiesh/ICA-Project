@@ -1,139 +1,163 @@
-// Find the search box in the page (by its id)
-const searchBox = document.getElementById("search");
+/* Announcements feature. Owner: Youssef Ahmed (ID: ________) */
 
-// Find the "No items found" message
-const noResults = document.getElementById("no-results");
+// ---- Data (swap for a fetch() later if your team adds a backend) ----
+const announcements = [
+  { id: 1, title: "Padel Tournament", category: "Entertainment", time: "8:31 PM",
+    headline: "Register now for the tournament",
+    body: "Dear students, there will be a tournament held on the 27th of July, register a spot now!",
+    date: "2027-07-27", start: "18:00" },
+  { id: 2, title: "DSA Exam", category: "Examination", time: "5:39 PM",
+    headline: "Date: 17/7/2027",
+    body: "Contents: Lectures 7,8 and Worksheet 7,8",
+    date: "2027-07-17", start: "10:00" },
+  { id: 3, title: "Lecture Compensation", category: "Schedule Change", time: "2:16 PM",
+    headline: "Compensation lecture scheduled",
+    body: "Check the updated schedule for the new lecture time and room.",
+    date: "2026-12-12", start: "12:00" },
+  { id: 4, title: "Tuition Instalment Due", category: "Financial", time: "9:00 AM",
+    headline: "Second instalment deadline",
+    body: "Please settle the second instalment at the finance office before the deadline.",
+    date: "2026-12-20", start: "09:00" }
+];
 
+const feed = document.getElementById("feed");
+const filterBtn = document.getElementById("filterBtn");
+const filterMenu = document.getElementById("filterMenu");
+const filterLabel = document.getElementById("filterLabel");
+const searchToggle = document.getElementById("searchToggle");
+const searchBar = document.getElementById("searchBar");
+const searchInput = document.getElementById("searchInput");
+const toastEl = document.getElementById("toast");
 
-// A function = a block of code we can run again and again
-function filterItems() {
-  // Take what the user typed, remove extra spaces, make it lowercase
-  const items = document.querySelectorAll(".item");
-  // Ask for the cards every time, so newly added cards are included too
-  const text = searchBox.value.trim().toLowerCase();
+let activeCategory = null;
+let query = "";
+let saved = new Set();
+try { saved = new Set(JSON.parse(localStorage.getItem("savedAnnouncements") || "[]")); } catch (e) {}
 
-  // Counts how many cards match (starts at 0)
-  let visibleCount = 0;
+// ---- Rendering ----
+function render() {
+  const q = query.trim().toLowerCase();
+  const list = announcements.filter(a =>
+    (!activeCategory || a.category === activeCategory) &&
+    (!q || (a.title + a.headline + a.body + a.category).toLowerCase().includes(q))
+  );
 
-  // Go through the cards one by one
-  items.forEach(function (item) {
-    // The product name (the h1, h2 or h3 inside the card)
-    const name = item.querySelector("h1, h2, h3").textContent;
-
-    // The details line (the first <p> inside the card)
-    const details = item.querySelector("p").textContent;
-
-    // true if the name or the details contain what the user typed
-    const matches = (name + " " + details).toLowerCase().includes(text);
-
-    // Add class "hidden" when it does NOT match, remove it when it does
-    item.classList.toggle("hidden", !matches);
-
-    // If it matched, add 1 to the counter
-    if (matches) {
-      visibleCount = visibleCount + 1;
-    }
-  });
-
-  // Show the "No items found" message only when 0 cards matched
-  noResults.classList.toggle("hidden", visibleCount > 0);
-}
-
-// Run filterItems every time the user types or deletes a letter
-searchBox.addEventListener("input", filterItems);
-
-
-// The Sell page saves the condition as a short code; this object turns the code into the words to show
-const conditionNames = {
-  "new": "New",
-  "like-new": "Like New",
-  "good": "Good",
-  "fair": "Fair"
-};
-
-// Small helper: makes a tag (like "h2") that contains some text
-function makeElement(tag, text) {
-  const element = document.createElement(tag);   // create an empty tag
-  element.textContent = text;                    // put the text inside it
-  return element;                                // give it back
-}
-
-function showSavedItems() {
-  // The empty box we added in buy.html
-  const container = document.getElementById("my-items");
-
-  // Read the saved list (or an empty list if nothing was saved)
-  const savedItems = JSON.parse(localStorage.getItem("items")) || [];
-
-  // Flip the list so the newest item comes first
-  savedItems.reverse();
-
-  // Build one card for each saved item
-  savedItems.forEach(function (saved) {
-    // The card itself: <div class="item">
-    const card = document.createElement("div");
-    card.className = "item";
-    card.dataset.id = saved.id;     // remember which item this card is
-
-    // The photo
-    const photo = document.createElement("img");
-    photo.src = saved.photo;
-    photo.alt = saved.name;
-
-    // The condition line: <p><em>Like New</em></p>
-    const conditionLine = document.createElement("p");
-    conditionLine.append(makeElement("em", conditionNames[saved.condition]));
-
-    // The price line: <p><b>EGP 1,000</b></p>
-    const priceLine = document.createElement("p");
-    priceLine.append(makeElement("b", "EGP " + saved.price.toLocaleString("en-US")));
-    
-    // A link to the details page; the id says WHICH item to open
-    const link = document.createElement("a");
-    link.className = "btn";
-    link.href = "details.html?id=" + saved.id;
-    link.textContent = "View Details";
-
-    // Put everything inside the card, in the same order as the other cards
-    card.append(
-      photo,
-      makeElement("h2", saved.name),
-      makeElement("p", "New listing"),
-      conditionLine,
-      priceLine,
-      link
-    );
-
-    // Add the finished card to the page
-    container.appendChild(card);
+  feed.innerHTML = "";
+  if (!list.length) {
+    feed.innerHTML = `<p class="empty">No announcements found.<br>Try a different filter or search.</p>`;
+    return;
+  }
+  list.forEach(a => {
+    const isSaved = saved.has(a.id);
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <h2></h2>
+      <div class="meta"><span class="cat"></span><span class="time"></span></div>
+      <p class="headline"></p>
+      <p class="body"></p>
+      <div class="actions">
+        <button class="btn save ${isSaved ? "saved" : ""}" data-id="${a.id}">${isSaved ? "Saved" : "Save"}</button>
+        <button class="btn cal" data-id="${a.id}">Add To Calendar</button>
+      </div>`;
+    // textContent keeps data from being parsed as HTML
+    card.querySelector("h2").textContent = a.title;
+    card.querySelector(".cat").textContent = a.category;
+    card.querySelector(".time").textContent = a.time;
+    card.querySelector(".headline").textContent = a.headline;
+    card.querySelector(".body").textContent = a.body;
+    feed.appendChild(card);
   });
 }
 
-// Run it once when the page opens
-showSavedItems();
-// Remove every card whose key is in the sold list
-function removeSoldItems() {
-  const soldItems = JSON.parse(localStorage.getItem("soldItems")) || [];
+// ---- Card actions (event delegation) ----
+feed.addEventListener("click", e => {
+  const btn = e.target.closest(".btn");
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+  if (btn.classList.contains("save")) {
+    saved.has(id) ? saved.delete(id) : saved.add(id);
+    try { localStorage.setItem("savedAnnouncements", JSON.stringify([...saved])); } catch (err) {}
+    toast(saved.has(id) ? "Announcement saved" : "Removed from saved");
+    render();
+  } else {
+    addToCalendar(announcements.find(a => a.id === id));
+  }
+});
 
-  document.querySelectorAll(".item").forEach(function (item) {
-    if (soldItems.includes(item.dataset.id)) {
-      item.remove();                // deletes the card from the page
-    }
+// Builds an .ics file so it opens in any calendar app
+function addToCalendar(a) {
+  const d = a.date.replace(/-/g, "");
+  const [h, m] = a.start.split(":");
+  const endH = String((Number(h) + 1) % 24).padStart(2, "0");
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Announcements//EN", "BEGIN:VEVENT",
+    `UID:${a.id}-${d}@announcements`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, "")}`,
+    `DTSTART:${d}T${h}${m}00`, `DTEND:${d}T${endH}${m}00`,
+    `SUMMARY:${a.title}`, `DESCRIPTION:${a.body}`, "END:VEVENT", "END:VCALENDAR"
+  ].join("\r\n");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  link.download = a.title.replace(/\s+/g, "-").toLowerCase() + ".ics";
+  link.click();
+  URL.revokeObjectURL(link.href);
+  toast("Added to calendar");
+}
+
+// ---- Filter menu ----
+function setFilter(cat) {
+  activeCategory = cat;
+  filterLabel.textContent = cat || "Filter";
+  filterBtn.classList.toggle("active", !!cat);
+  filterMenu.querySelectorAll("[data-cat]").forEach(b => b.classList.toggle("on", b.dataset.cat === cat));
+  closeMenu();
+  render();
+}
+function closeMenu() { filterMenu.hidden = true; filterBtn.setAttribute("aria-expanded", "false"); }
+filterBtn.addEventListener("click", () => {
+  filterMenu.hidden = !filterMenu.hidden;
+  filterBtn.setAttribute("aria-expanded", String(!filterMenu.hidden));
+});
+filterMenu.querySelectorAll("[data-cat]").forEach(b =>
+  b.addEventListener("click", () => setFilter(activeCategory === b.dataset.cat ? null : b.dataset.cat)));
+document.getElementById("clearFilter").addEventListener("click", () => setFilter(null));
+document.addEventListener("click", e => { if (!e.target.closest(".filter-wrap")) closeMenu(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+
+// ---- Search ----
+searchToggle.addEventListener("click", () => {
+  searchBar.hidden = !searchBar.hidden;
+  searchToggle.setAttribute("aria-expanded", String(!searchBar.hidden));
+  if (!searchBar.hidden) searchInput.focus();
+  else { searchInput.value = ""; query = ""; render(); }
+});
+searchInput.addEventListener("input", () => { query = searchInput.value; render(); });
+
+// ---- Toast ----
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+}
+
+render();
+
+// ---- Navigation buttons ----
+const homeBtn = document.getElementById("homeBtn");
+homeBtn.addEventListener("click", function () {
+  window.location.href = "index.html";
+});
+
+const profileBtn = document.getElementById("profileBtn");
+if (profileBtn) {
+  profileBtn.addEventListener("click", function () {
+    window.location.href = "student-profile.html";
   });
 }
 
-removeSoldItems();
-
-// Show a message when there are no cards left on the page
-function showEmptyMessage() {
-  // How many cards are still on the page?
-  const remaining = document.querySelectorAll(".item");
-
-  // The message we added in buy.html
-  const emptyMessage = document.getElementById("empty-message");
-
-  // Hide the message if at least 1 card remains; show it when there are 0
-  emptyMessage.classList.toggle("hidden", remaining.length > 0);
-}
-
-showEmptyMessage();
+// Any other button with data-href (calendar, messages, explore, notifications)
+document.querySelectorAll("[data-href]").forEach(btn =>
+  btn.addEventListener("click", () => { window.location.href = btn.dataset.href; }));
