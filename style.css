@@ -1,179 +1,791 @@
-/* Shared stylesheet. Announcements feature: Youssef Ahmed */
-:root {
-  --sky: #aacfe9;
-  --paper: #faf5fa;
-  --card: #3a6199;
-  --card-hover: #34578a;
-  --chip: #f0f3f9;
-  --ink: #141b34;
-  --nav: #e8ecf5;
-  --on-card: #ffffff;
-  --radius: 18px;
-  --gap: 16px;
+/* ==========================================================
+   style.css - shared by all pages:
+   buy.html (marketplace), sell.html,
+   textbox.html, calculator.html, notebook.html
+   ========================================================== */
+
+/* ---------- 1. RESET ---------- */
+* {
+  box-sizing: border-box;   /* padding and border are counted inside the width */
+  margin: 0;                /* removes the browser's default outer spacing */
+  padding: 0;               /* removes the browser's default inner spacing */
+  font-family: "Noto Sans", "Open Sans", "Segoe UI", Arial, sans-serif; /* clean font with fallbacks */
 }
 
-* { box-sizing: border-box; margin: 0; }
-html { height: 100%; }
+a {
+  color: inherit;           /* links take the color of the text around them */
+  text-decoration: none;    /* removes the underline */
+}
+
+/* ---------- 2. PAGE + PHONE FRAME ---------- */
 body {
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: #dfe6f0;
-  color: var(--ink);
-  min-height: 100%;
-  display: flex;
-  justify-content: center;
+  background: #222;         /* dark area around the phone, like Figma */
+  display: flex;            /* lets us center the phone */
+  justify-content: center;  /* centers the phone horizontally */
+  padding: 20px;            /* space around the phone */
 }
-button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
-a { color: inherit; text-decoration: none; }
-svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
 
-/* Phone-width column that also works on desktop */
-.app {
-  position: relative;
-  width: 100%;
-  max-width: 430px;
-  margin: 0 auto;
-  min-height: 100vh;
-  background: var(--paper);
-  display: flex;
+.phone {
+  position: relative;       /* children (model, nav) are positioned inside this box */
+  width: 360px;             /* phone width */
+  height: 780px;            /* phone height */
+  background: #eef5fb;      /* light blue-white screen */
+  border-radius: 24px;      /* rounded phone corners */
+  overflow-x: hidden;       /* no sideways scrolling */
+  overflow-y: auto;         /* scroll up and down inside the phone */
+  scrollbar-width: none;    /* hides the scrollbar (Firefox) */
+  display: flex;            /* stacks header, list and menu in a column */
   flex-direction: column;
-  box-shadow: 0 0 40px rgba(20, 27, 52, .12);
+  color: #1b2a4e;           /* default text color (navy) */
+}
+.phone::-webkit-scrollbar {
+  display: none;            /* hides the scrollbar (Chrome, Edge, Safari) */
 }
 
-/* General icon button styling */
+.phone > * {
+  flex-shrink: 0;           /* parts keep their size instead of being squeezed */
+}
+
+/* ---------- 3. ICONS ---------- */
+.icon {
+  width: 24px;              /* icon width */
+  height: 24px;             /* icon height */
+  stroke: #1b2a4e;          /* line color (navy) */
+  fill: none;               /* outline only, no fill */
+  stroke-width: 2;          /* line thickness */
+  stroke-linecap: round;    /* rounded line ends */
+  stroke-linejoin: round;   /* rounded corners */
+}
+
+/* ---------- 4. TOP BAR ICONS ---------- */
 .icon-btn {
-  padding: 0; border: 0; background: transparent; color: #05090e;
-  display: grid; place-items: center; cursor: pointer;
-  border-radius: 50%; transition: background .2s;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #05090e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
-.icon-btn:hover { background: rgba(255, 255, 255, .45); }
 
-/* Top bar */
 .top {
-  background: var(--sky);
+  position: sticky;
+  top: 0;
+  z-index: 5;
   height: 83px;
   padding: 13px 17px 0 15px;
-  display: flex; justify-content: space-between; align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
 }
-.person-icon { width: 29px; height: 34px; }
-.top > .icon-btn { width: 44px; height: 44px; }
+
+.person-icon {
+  width: 29px;
+  height: 34px;
+}
+
 .top-right {
-  width: 126px; height: 42px; margin-top: -1px;
-  border: 1px solid rgba(255, 255, 255, .8);
+  width: 126px;
+  height: 42px;
+  margin-top: -1px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 24px;
-  background: rgba(255, 255, 255, .3);
-  backdrop-filter: blur(8px);
-  display: flex; align-items: center; justify-content: space-evenly;
-}
-.top-right .icon-btn { width: 40px; height: 40px; }
-.top-right svg { width: 27px; height: 27px; }
-
-/* Content */
-.content { flex: 1; padding: 0 20px 28px; }
-.toolbar { display: flex; justify-content: space-between; align-items: center; margin: 6px -10px 0; }
-h1 { font-size: 1.45rem; font-weight: 700; margin: 8px 0 16px; }
-
-.toolbar svg { stroke-width: 1.8; }
-.back { width: 56px; height: 56px; }
-
-.filter-wrap { position: relative; }
-.filter-btn {
-  display: flex; align-items: center; gap: 6px;
-  min-height: 44px; padding: 0 10px; border-radius: 12px;
-  font-size: 1.05rem; font-weight: 500;
-}
-.filter-btn svg { width: 28px; height: 28px; }
-.filter-btn:hover { background: rgba(58, 97, 153, .1); }
-.filter-btn.active { color: var(--card); font-weight: 700; }
-
-.filter-menu {
-  position: absolute; right: 0; top: calc(100% + 10px); z-index: 10;
-  list-style: none; padding: 6px; width: 190px;
-  background: #fff; border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(20, 27, 52, .22);
-  animation: pop .15s ease-out;
-}
-.filter-menu::before {
-  content: ""; position: absolute; top: -6px; right: 22px;
-  width: 12px; height: 12px; background: #fff; transform: rotate(45deg);
-}
-.filter-menu[hidden] { display: none; }
-.filter-menu button {
-  position: relative; width: 100%; text-align: left;
-  padding: 11px 12px; border-radius: 9px;
-  font-size: .9rem; font-weight: 600;
-}
-.filter-menu button:hover, .filter-menu button.on { background: var(--chip); }
-.filter-menu button.on { color: var(--card); }
-.filter-menu li + li { border-top: 1px solid #e3e8f2; }
-.filter-menu .clear { color: #5b6580; font-weight: 500; }
-@keyframes pop { from { opacity: 0; transform: translateY(-4px); } }
-
-.search { margin-bottom: 14px; }
-.search[hidden] { display: none; }
-.search input {
-  width: 100%; padding: 12px 16px; font: inherit;
-  border: 1.5px solid #c9d4e8; border-radius: 12px; background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
 }
 
-/* Cards */
-.feed { display: flex; flex-direction: column; gap: var(--gap); }
-.card {
-  background: var(--card); color: var(--on-card);
-  border-radius: var(--radius); padding: 18px 20px 16px;
-  transition: background .2s, transform .2s;
+.top-right svg {
+  width: 27px;
+  height: 27px;
 }
-.card:hover { background: var(--card-hover); transform: translateY(-2px); }
-.card h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
-.meta { display: flex; justify-content: space-between; font-size: .9rem; opacity: .92; margin-bottom: 14px; }
-.card .headline { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
-.card .body { font-size: 1rem; line-height: 1.45; }
-.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+/* ---------- 5. BUTTONS ---------- */
 .btn {
-  background: var(--chip); color: #000;
-  padding: 11px 18px; min-height: 40px; border-radius: 10px;
-  font-size: .82rem; font-weight: 700;
-  transition: background .2s, transform .1s;
+  display: inline-flex;     /* works for both <a> and <button> */
+  align-items: center;      /* centers the text vertically */
+  justify-content: center;  /* centers the text horizontally */
+  background: #1b2a4e;      /* navy button */
+  color: #fff;              /* white text */
+  border: none;             /* no border */
+  border-radius: 12px;      /* rounded corners */
+  height: 40px;             /* button height */
+  padding: 0 22px;          /* left and right spacing */
+  font-size: 15px;          /* text size */
+  font-weight: 600;         /* semi-bold text */
+  cursor: pointer;          /* hand cursor on hover */
 }
-.btn:hover { background: #fff; }
-.btn:active { transform: scale(.97); }
-.btn.saved { background: #cfe3b9; }
 
-.empty { text-align: center; padding: 48px 12px; color: #5b6580; line-height: 1.5; }
+.btn:hover {
+  background: #2a3f6e;      /* slightly lighter navy on hover */
+}
 
-/* Bottom navigation bar: floating pill, sticks to the bottom of the column */
+/* ---------- 6. SEARCH + SELL ROW ---------- */
+.toolbar {
+  display: flex;            /* search field and Sell button in a row */
+  gap: 10px;                /* space between them */
+  padding: 16px 16px 14px;  /* top, sides, bottom */
+}
+
+.toolbar input {
+  flex: 1;                  /* takes all the leftover width */
+  min-width: 0;             /* lets the field shrink instead of overflowing */
+  height: 40px;             /* field height */
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82c4' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M16.5 16.5L21 21'/%3E%3C/svg%3E") no-repeat 12px center / 18px; /* white field with a small blue search icon on the left */
+  border: 1.5px solid #a9d0ea; /* blue outline */
+  border-radius: 12px;      /* rounded corners */
+  padding: 0 12px 0 38px;   /* left padding leaves room for the icon */
+  font-size: 14px;          /* text size */
+  color: #1b2a4e;           /* typed text color */
+  outline: none;            /* removes the default focus outline */
+}
+
+.toolbar input::placeholder {
+  color: #3b82c4;           /* blue "Search" hint */
+}
+
+.toolbar input:focus {
+  border-color: #3b82c4;    /* darker outline while typing */
+}
+
+.toolbar .btn {
+  width: 94px;              /* Sell button width */
+  padding: 0;               /* text is centered, so no side padding needed */
+}
+
+/* ---------- 7. PRODUCT CARDS ---------- */
+.item {
+  position: relative;       /* needed for the "whole card is a link" trick below */
+  margin: 0 16px 14px;      /* side spacing and gap between cards */
+  padding: 12px;            /* inner spacing */
+  background: #fff;         /* white card */
+  border: 1.5px solid #b9dcf1; /* light blue outline */
+  border-radius: 18px;      /* rounded card */
+  display: grid;            /* grid = rows and columns inside the card */
+  grid-template-columns: 92px 1fr auto; /* photo | text | price */
+  grid-template-rows: auto auto 1fr;    /* name | details | tag + price */
+  column-gap: 12px;         /* space between photo and text */
+}
+
+.item img {
+  grid-column: 1;           /* photo goes in the first column */
+  grid-row: 1 / 4;          /* and spans all three rows */
+  width: 92px;              /* photo width */
+  height: 92px;             /* photo height */
+  object-fit: cover;        /* fills the box without stretching */
+  border-radius: 12px;      /* rounded photo corners */
+}
+
+.item h1,
+.item h2,
+.item h3 {
+  grid-column: 2 / 4;       /* name spans the text and price columns */
+  font-size: 15px;          /* same size for every product, whatever the heading level */
+  font-weight: 500;         /* medium weight */
+  padding-top: 4px;         /* small gap from the top edge */
+}
+
+.item > p:nth-of-type(1) {
+  grid-column: 2 / 4;       /* details line (edition, pages...) */
+  font-size: 12px;          /* small text */
+  color: #4a7db5;           /* blue text */
+}
+
+.item > p:nth-of-type(2) {
+  grid-column: 2;           /* condition goes under the details, left */
+  align-self: end;          /* sits at the bottom of the card */
+  justify-self: start;      /* and at the left of its column */
+}
+
+.item > p:nth-of-type(2) em {
+  display: inline-block;    /* lets the badge have padding */
+  font-style: normal;       /* removes the italic */
+  background: #cfe3f2;      /* light blue pill */
+  font-size: 12px;          /* small text */
+  padding: 7px 16px;        /* inner spacing */
+  border-radius: 20px;      /* pill shape */
+}
+
+.item > p:nth-of-type(3) {
+  grid-column: 3;           /* price on the right */
+  align-self: end;          /* bottom of the card */
+  white-space: nowrap;      /* keeps "EGP 440" on one line */
+}
+
+.item > p:nth-of-type(3) b {
+  font-size: 16px;          /* price size */
+  font-weight: 500;         /* medium weight, like the design */
+}
+
+/* "View Details" is hidden visually, but the link covers the whole card so the card is clickable */
+.item .btn {
+  position: absolute;       /* taken out of the normal flow */
+  inset: 0;                 /* stretches over the whole card */
+  height: auto;             /* cancels the normal button height */
+  background: transparent;  /* invisible */
+  font-size: 0;             /* hides the text (screen readers still read it) */
+  border-radius: 18px;      /* same corners as the card */
+}
+
+.item .btn:hover {
+  background: rgba(59, 130, 196, 0.06); /* very light blue tint on hover */
+}
+
+/* ---------- 8. BOTTOM MENU ---------- */
 .bottom-nav {
-  position: sticky; bottom: 16px; margin: auto auto 16px; z-index: 5;
-  width: calc(100% - 32px); /* 16px side margins, like iOS floating tab bars */
-  height: 80px; padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, .85);
-  border-radius: 999px;
-  background: var(--nav);
-  box-shadow: 0 6px 20px rgba(20, 27, 52, .15);
-  display: flex; align-items: center; justify-content: space-evenly;
+  position: absolute;
+  height: 80px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px 28px 0 0;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 12px;
 }
-.bottom-nav button { width: 56px; height: 56px; }
-.bottom-nav svg { width: 37px; height: 37px; }
-.bottom-nav button:hover { background: rgba(58, 97, 153, .12); }
-.bottom-nav button.active { background: rgba(58, 97, 153, .18); color: var(--card); }
 
-/* Toast */
-.toast {
-  position: fixed; bottom: 100px; left: 50%; transform: translate(-50%, 20px);
-  background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
-  font-size: .85rem; opacity: 0; pointer-events: none; transition: .25s;
+.bottom-nav button {
+  width: 48px;
+  height: 48px;
 }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* Tablet / laptop: same layout, just a wider centred column */
-@media (min-width: 600px) {
-  body { padding: 24px; }
-  .app { max-width: 720px; min-height: calc(100vh - 48px); border-radius: 28px; overflow: clip; }
-  .top { padding: 13px 28px 0; }
-  .content { padding: 0 32px 32px; }
-  .bottom-nav { width: calc(100% - 64px); max-width: 560px; }
-  .toolbar { margin: 6px -10px 0; }
+.bottom-nav svg {
+  width: 37px;
+  height: 37px;
 }
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
+
+/* ---------- 9. PURCHASE POP-UP (textbox / calculator / notebook pages) ---------- */
+.model {
+  position: absolute;       /* floats over the page */
+  top: 262px;               /* distance from the top of the phone */
+  left: 0;                  /* touches the left edge */
+  right: 0;                 /* touches the right edge */
+  background: #fff;         /* white box */
+  border-radius: 24px;      /* rounded corners */
+  padding: 22px 20px 24px;  /* inner spacing */
+  z-index: 10;              /* above the page, below the bottom menu */
+  box-shadow: 0 0 0 1000px rgba(110, 140, 185, 0.55); /* a huge blue-gray shadow = the dimmed background; it does not block clicks, so the header and menu stay active */
+}
+
+.model .close {
+  position: absolute;       /* placed freely inside the pop-up */
+  top: 18px;                /* distance from the top */
+  right: 20px;              /* distance from the right */
+  display: flex;            /* wraps the icon tightly */
+}
+
+.model-body {
+  display: flex;            /* photo on the left, details on the right */
+  gap: 16px;                /* space between them */
+  padding-top: 8px;         /* small gap under the close button row */
+}
+
+.model-body img {
+  width: 98px;              /* photo width */
+  height: 98px;             /* photo height */
+  object-fit: cover;        /* fills the box without stretching */
+  border-radius: 14px;      /* rounded corners */
+}
+
+.label {
+  font-size: 12px;          /* small label */
+  color: #3b82c4;           /* blue text */
+  margin-bottom: 4px;       /* space under the label */
+}
+
+.model-info .tag {
+  display: inline-block;    /* lets the badge have padding */
+  background: #cfe3f2;      /* light blue pill */
+  font-size: 12px;          /* small text */
+  padding: 7px 16px;        /* inner spacing */
+  border-radius: 20px;      /* pill shape */
+  margin-bottom: 12px;      /* space before the Price label */
+}
+
+.model-info h1 {
+  font-size: 22px;          /* big price */
+  font-weight: 500;         /* medium weight */
+}
+
+hr {
+  border: none;             /* removes the default 3D line */
+  border-top: 1px solid #c6e0f2; /* thin light-blue line */
+  margin: 20px 0;           /* space above and below */
+}
+
+.buy {
+  width: 100%;              /* full width of the pop-up */
+  height: 48px;             /* button height */
+  border-radius: 30px;      /* pill shape */
+  font-size: 16px;          /* text size */
+  font-weight: 400;         /* normal weight, like the design */
+}
+
+/* ---------- 10. SELL PAGE (sell.html) ---------- */
+.sell-form {
+  padding: 14px 18px;       /* spacing around the whole form */
+}
+
+.sell-form label {
+  display: block;           /* each label on its own line */
+  font-size: 13px;          /* label size */
+  margin: 16px 0 6px;       /* space above and below labels */
+}
+
+.photo-raw {
+  display: flex;            /* label on the left, X on the right */
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sell-form .photo-raw label {
+  margin: 0;                /* no extra spacing in this row */
+}
+
+.photo-raw .close {
+  display: flex;            /* wraps the icon tightly */
+}
+
+.sell-form .upload-box {
+  position: relative;       /* the invisible file input is placed inside this box */
+  display: flex;            /* stacks the content vertically ... */
+  flex-direction: column;
+  align-items: center;      /* ... centered horizontally */
+  justify-content: center;  /* ... and vertically */
+  gap: 6px;                 /* space between the items */
+  height: 150px;            /* box height */
+  margin: 8px 0 0;          /* small gap under the label row */
+  border: 2px dashed #3b82c4; /* dashed blue outline */
+  border-radius: 22px;      /* rounded corners */
+  background: #eef5fb;      /* same as the screen */
+  cursor: pointer;          /* hand cursor, the whole box is clickable */
+}
+
+.upload-circle {
+  width: 40px;              /* circle width */
+  height: 40px;             /* circle height */
+  border-radius: 50%;       /* makes it a circle */
+  background: #cfe3f2;      /* light blue circle */
+  display: flex;            /* centers the arrow icon */
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-circle .icon {
+  width: 18px;              /* smaller icon inside the circle */
+  height: 18px;
+}
+
+.upload-box strong {
+  font-size: 13px;          /* main text */
+  font-weight: 500;         /* medium weight */
+}
+
+.upload-box small {
+  font-size: 11px;          /* hint text */
+  color: #3b82c4;           /* blue text */
+}
+
+.upload-box input[type="file"] {
+  position: absolute;       /* stretched over the whole dashed box */
+  inset: 0;                 /* top, right, bottom, left = 0 */
+  width: 100%;              /* full width */
+  height: 100%;             /* full height */
+  opacity: 0;               /* invisible, but still works and still shows the "required" message (display:none would block the form silently) */
+  cursor: pointer;          /* hand cursor */
+}
+
+.sell-form input[type="text"],
+.sell-form input[type="number"],
+.sell-form select {
+  width: 100%;              /* fills its column */
+  height: 44px;             /* field height */
+  background: #fff;         /* white field */
+  border: 1.5px solid #a9d0ea; /* blue outline */
+  border-radius: 12px;      /* rounded corners */
+  padding: 0 14px;          /* inner spacing */
+  font-size: 13px;          /* text size */
+  color: #1b2a4e;           /* typed text color */
+  outline: none;            /* removes the default focus outline */
+}
+
+.sell-form input::placeholder {
+  color: #3b82c4;           /* blue hints */
+}
+
+.sell-form input:focus,
+.sell-form select:focus {
+  border-color: #3b82c4;    /* darker outline while typing */
+}
+
+.sell-form select {
+  appearance: none;         /* removes the browser's own arrow */
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b2a4e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; /* our own chevron arrow on the right */
+  padding-right: 36px;      /* keeps long text away from the arrow */
+}
+
+.price-condition {
+  display: flex;            /* Price and Condition side by side */
+  gap: 12px;                /* space between them */
+}
+
+.price-condition .field {
+  flex: 1;                  /* each takes half of the row */
+}
+
+.sell-btn {
+  width: 100%;              /* full width */
+  height: 48px;             /* button height */
+  margin-top: 36px;         /* space above the button */
+  border-radius: 12px;      /* rounded corners */
+  font-size: 14px;          /* text size */
+  font-weight: 500;         /* medium weight */
+}
+.hidden {
+  display: none !important; /* hides any element that has class="hidden" */
+}
+#no-results {
+  text-align: center;       /* centers the message */
+  color: #4a7db5;           /* blue text */
+  font-size: 14px;          /* text size */
+  padding: 20px;            /* space around it */
+}
+#preview {
+  position: absolute;       /* placed over the dashed box */
+  inset: 0;                 /* stretched to all four edges */
+  width: 100%;              /* full width */
+  height: 100%;             /* full height */
+  object-fit: cover;        /* fills the box without stretching */
+  border-radius: 20px;      /* matches the box corners */
+}
+/* ---------- "ITEM BOUGHT" CONFIRMATION POP-UP ---------- */
+.success {
+  position: absolute;       /* covers the whole phone */
+  inset: 0;                 /* top, right, bottom, left = 0 */
+  z-index: 30;              /* above everything, including the bottom menu */
+  display: flex;            /* centers the white box ... */
+  align-items: center;      /* ... vertically */
+  justify-content: center;  /* ... and horizontally */
+  background: rgba(27, 42, 78, 0.6); /* dark navy shade over the page */
+}
+
+.success-box {
+  width: 280px;             /* box width */
+  background: #fff;         /* white box */
+  border-radius: 24px;      /* rounded corners */
+  padding: 28px 24px 24px;  /* inner spacing */
+  text-align: center;       /* centers all the text */
+}
+
+.success-circle {
+  width: 56px;              /* circle width */
+  height: 56px;             /* circle height */
+  margin: 0 auto 14px;      /* centered, with space below */
+  border-radius: 50%;       /* makes it a circle */
+  background: #cfe3f2;      /* light blue circle */
+  display: flex;            /* centers the check icon */
+  align-items: center;
+  justify-content: center;
+}
+
+.success-box h2 {
+  font-size: 20px;          /* title size */
+  font-weight: 500;         /* medium weight */
+  margin-bottom: 8px;       /* space below the title */
+}
+
+.success-box p {
+  font-size: 13px;          /* message size */
+  color: #4a7db5;           /* blue text */
+  margin-bottom: 20px;      /* space above the button */
+}
+
+.success-box .btn {
+  width: 100%;              /* full-width OK button */
+}
+#empty-message {
+  text-align: center;       /* centers the message */
+  color: #4a7db5;           /* blue text */
+  font-size: 14px;          /* text size */
+  padding: 40px 20px;       /* space around it */
+}
+
+
+/* ==========================================================
+   (Home & login pages) - shared by home.html and login.html
+   LOGIN PAGE (login.html)
+   ========================================================== */
+.login-page {
+  align-items: center;      /* centers everything horizontally */
+  justify-content: center;  /* centers everything vertically */
+  padding-bottom: 40px;     /* lifts the content a little above the exact center */
+}
+
+.shape {
+  position: absolute;       /* decorations placed freely behind the content */
+  border-radius: 50%;       /* circles / ovals make the curves */
+}
+
+.shape-dark {
+  width: 260px;             /* shape width */
+  height: 260px;            /* shape height */
+  background: #1b3a66;      /* dark blue */
+  top: -170px;              /* mostly outside the phone, so only a corner shows */
+  left: -120px;
+  z-index: 1;               /* drawn on top of the mid-blue curve so the dark corner shows */
+}
+
+.shape-mid {
+  width: 560px;             /* big oval */
+  height: 300px;
+  background: #4a77a8;      /* mid blue */
+  top: -165px;              /* only its lower curve shows */
+  left: -170px;
+  transform: rotate(-14deg);/* tilts the curve like the design */
+}
+
+.shape-light {
+  width: 420px;             /* big oval in the bottom-right corner */
+  height: 300px;
+  background: #b9d9ee;      /* light blue */
+  bottom: -200px;
+  right: -140px;
+  transform: rotate(-14deg);
+}
+
+.login-title {
+  position: relative;       /* sits on top of the decorations */
+  font-size: 38px;          /* big app name */
+  font-weight: 700;         /* bold */
+  margin-bottom: 52px;      /* space under the title */
+}
+
+.login-form {
+  position: relative;       /* on top of the decorations */
+  display: flex;            /* fields stacked in a column */
+  flex-direction: column;
+  align-items: center;      /* centered */
+  gap: 22px;                /* space between the fields */
+}
+
+.login-form input {
+  width: 232px;             /* field width */
+  height: 44px;             /* field height */
+  background: #b9d9ee;      /* light blue field */
+  border: none;             /* no border */
+  border-radius: 6px;       /* slightly rounded corners */
+  padding: 0 12px;          /* inner spacing */
+  font-size: 15px;          /* text size */
+  color: #1b2a4e;           /* typed text color */
+  outline: none;            /* removes the default focus outline */
+}
+
+.login-form input::placeholder {
+  color: #1b2a4e;           /* dark hint text, like the design */
+}
+
+.login-form input:focus {
+  box-shadow: 0 0 0 2px #4a77a8; /* blue ring while typing */
+}
+
+.signin-btn {
+  width: 100px;             /* button width */
+  height: 28px;             /* button height */
+  margin-top: -6px;         /* sits a bit closer to the password field */
+  background: #4a77a8;      /* mid blue */
+  color: #1b2a4e;           /* dark text */
+  border: none;             /* no border */
+  border-radius: 6px;       /* rounded corners */
+  font-size: 15px;          /* text size */
+  cursor: pointer;          /* hand cursor on hover */
+}
+
+.signin-btn:hover {
+  background: #3f6a9b;      /* slightly darker on hover */
+}
+
+.login-link {
+  position: relative;       /* on top of the decorations */
+  margin-top: 14px;         /* space above each link */
+  font-size: 15px;          /* text size */
+}
+
+.login-link:hover {
+  text-decoration: underline; /* underline on hover */
+}
+
+/* ==========================================================
+   HOME PAGE (home.html)
+   ========================================================== */
+.app-title {
+  padding: 14px 14px 6px;   /* spacing around the app name */
+  font-size: 28px;          /* big app name */
+  font-weight: 400;         /* normal weight, like the design */
+}
+
+.welcome {
+  display: flex;            /* text on the left, picture on the right */
+  align-items: center;      /* vertical centering */
+  justify-content: space-between;
+  margin: 0 12px;           /* side spacing */
+  padding: 10px 12px;       /* inner spacing */
+  background: #b9d9ee;      /* light blue banner */
+  border-radius: 14px;      /* rounded corners */
+}
+
+.welcome h2 {
+  font-size: 26px;          /* big greeting */
+  font-weight: 500;         /* medium weight */
+  line-height: 1.15;        /* tight lines */
+}
+
+.welcome p {
+  margin-top: 6px;          /* space above the small text */
+  font-size: 11px;          /* small text */
+  font-weight: 500;         /* medium weight */
+}
+
+.welcome-art {
+  width: 84px;              /* picture width */
+  height: 84px;             /* picture height */
+  flex-shrink: 0;           /* never squeezed */
+}
+
+.tiles {
+  display: flex;            /* tiles in one row */
+  gap: 10px;                /* space between tiles */
+  padding: 10px 12px 0;     /* spacing around the row */
+  scrollbar-width: none;    /* hides the scrollbar (Firefox) */
+}
+
+.tiles::-webkit-scrollbar {
+  display: none;            /* hides the scrollbar (Chrome, Edge, Safari) */
+}
+
+.tile {
+  flex: 0 0 88px;           /* every tile is 88px wide and never shrinks */
+  height: 80px;             /* tile height */
+  background: #4a77a8;      /* mid blue tile */
+  border-radius: 10px;      /* rounded corners */
+  display: flex;            /* icon above the label */
+  flex-direction: column;
+  align-items: center;      /* centered */
+  justify-content: center;
+  gap: 4px;                 /* space between icon and label */
+  padding: 0 6px;           /* keeps long labels away from the edges */
+  text-align: center;       /* centers the label text */
+  font-size: 9.5px;         /* small label */
+  font-weight: 600;         /* semi-bold */
+  line-height: 1.15;        /* tight lines */
+}
+
+.tile:hover {
+  background: #3f6a9b;      /* slightly darker on hover */
+}
+.tiles-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none; /* Firefox */
+}
+.tiles-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+.tiles-scroll .tiles {
+  width: max-content;
+  overflow: visible;
+}
+
+.section-head {
+  display: flex;            /* title on the left, "See All" on the right */
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 6px;   /* spacing */
+}
+
+.section-head h2 {
+  font-size: 20px;          /* section title */
+  font-weight: 600;         /* semi-bold */
+}
+
+.section-head a {
+  display: flex;            /* text and arrow side by side */
+  align-items: center;
+  gap: 4px;                 /* space between them */
+  font-size: 14px;          /* link size */
+}
+
+.section-head .icon {
+  width: 20px;              /* smaller arrow */
+  height: 20px;
+}
+
+.event {
+  position: relative;       /* the bookmark is placed inside this card */
+  display: flex;            /* photo on the left, info on the right */
+  gap: 8px;                 /* space between them */
+  margin: 0 12px;           /* side spacing */
+  padding: 6px;             /* inner spacing */
+  background: #b9d9ee;      /* light blue card */
+  border-radius: 12px;      /* rounded corners */
+}
+
+.event img {
+  width: 90px;              /* photo width */
+  height: 90px;             /* photo height */
+  object-fit: cover;        /* fills the box without stretching */
+  border-radius: 8px;       /* rounded photo corners */
+  flex-shrink: 0;           /* never squeezed */
+}
+
+.event h3 {
+  font-size: 17px;          /* event name */
+  font-weight: 600;         /* semi-bold */
+  margin-bottom: 4px;       /* space below the name */
+}
+
+.event-info p {
+  display: flex;            /* small icon and text side by side */
+  align-items: center;
+  gap: 4px;                 /* space between them */
+  font-size: 13px;          /* text size */
+  font-weight: 600;         /* semi-bold */
+  margin-top: 4px;          /* space between the two lines */
+}
+
+.event-info .icon {
+  width: 14px;              /* small icons */
+  height: 14px;
+}
+
+.bookmark {
+  position: absolute;       /* placed at the top-right of the card */
+  top: 8px;
+  right: 10px;
+  display: flex;            /* wraps the icon tightly */
+}
+
+.tip {
+  display: flex;            /* star, text and heart in a row */
+  align-items: center;
+  gap: 8px;                 /* space between them */
+  margin: 12px 14px;        /* space around the pill */
+  padding: 8px 14px;        /* inner spacing */
+  background: #4a77a8;      /* mid blue pill */
+  border-radius: 24px;      /* pill shape */
+  font-size: 13px;          /* text size */
+  font-weight: 600;         /* semi-bold */
+  line-height: 1.25;        /* tight lines */
+}
+
+.tip p {
+  flex: 1;                  /* text takes the space between the icons */
+}
+
+.tip .icon {
+  width: 18px;              /* small icons */
+  height: 18px;
 }
