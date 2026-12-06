@@ -13,8 +13,6 @@
 
 /* page background + space so content isn't hidden behind the bars */
 body {
-  padding-top: 83px;
-  padding-bottom: 100px;
   background: linear-gradient(180deg, #d6e6f5 0%, #e8f3ee 100%) fixed;
 }
 
