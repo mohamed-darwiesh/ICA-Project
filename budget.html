@@ -1,0 +1,79 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budget Tracker</title>
+  <link rel="stylesheet" href="budget.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+
+  
+
+  <!-- MAIN PAGE -->
+  <main class="app">
+    <header>
+      <h1>Budget Tracker</h1>
+      <p class="tagline">Plan . Track . Save</p>
+    </header>
+
+    <section class="budget-card">
+      <div>
+        <span class="label">Monthly Budget</span>
+        <strong id="budgetDisplay">EGP 5,000</strong>
+      </div>
+      <button id="editBudgetBtn" class="icon-btn" aria-label="Edit budget">✎</button>
+    </section>
+
+    <section class="summary">
+      <div class="circle" id="circle"><span id="percent">0%</span></div>
+      <div class="stats">
+        <div><span class="label">Total Spent</span><strong id="spent">EGP 0</strong></div>
+        <div><span class="label">Remaining Budget</span><strong id="remaining">EGP 0</strong></div>
+      </div>
+    </section>
+<div class="alert hidden" id="budgetAlert"></div>
+    <button id="addExpenseBtn" class="primary-btn">+ Add expense</button>
+
+    <h2>Recent Expenses</h2>
+    <ul id="expenseList"></ul>
+  </main>
+
+  <!-- SET BUDGET POPUP -->
+  <div class="overlay hidden" id="budgetModal">
+    <div class="modal">
+      <button class="close-btn" data-close>✕</button>
+      <h3>Set Monthly Budget</h3>
+      <p class="sub">Enter your desired monthly budget</p>
+      <input type="number" id="budgetInput" placeholder="EGP 0">
+      <p class="error hidden" id="budgetError">! Please enter a valid positive number</p>
+      <button class="primary-btn" id="saveBudgetBtn">Save</button>
+    </div>
+  </div>
+
+  <!-- ADD EXPENSE POPUP -->
+  <div class="overlay hidden" id="expenseModal">
+    <div class="modal">
+      <button class="close-btn" data-close>✕</button>
+      <h3>Add expense</h3>
+      <p class="sub">Enter the details of your expense</p>
+      <input type="number" id="amountInput" placeholder="Amount (EGP)">
+      <p class="error hidden" id="amountError">! Please enter a valid number</p>
+      <label>Date <input type="date" id="dateInput"></label>
+      <label>Category
+        <select id="categoryInput">
+          <option>Food</option>
+          <option>Shopping</option>
+          <option>Transport</option>
+          <option>Bills</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <button class="primary-btn" id="saveExpenseBtn">Save Expense</button>
+    </div>
+  </div>
+<script src="layout.js"></script>
+  <script src="budget.js"></script>
+</body>
+</html>
