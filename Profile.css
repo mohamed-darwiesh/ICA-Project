@@ -1,0 +1,241 @@
+
+  * { box-sizing: border-box; }
+  :root {
+    --page-blue: #b9dcef;
+    --navy: #102642;
+    --white: #f7fafc;
+    --muted: #aab2b9;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #242424;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #05090e;
+  }
+  /* The artboard matches the proportions of the Figma mobile frame. */
+  .screen {
+    width: 360px;
+    height: 778px;
+    position: relative;
+    overflow: hidden;
+    background: var(--page-blue);
+  }
+  button, input, textarea { font: inherit; }
+  button { cursor: pointer; }
+  .top {
+    height: 83px;
+    padding: 13px 17px 0 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .icon-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #05090e;
+    display: grid;
+    place-items: center;
+  }
+  .person-icon { width: 29px; height: 34px; }
+  .top-right {
+    width: 126px;
+    height: 42px;
+    margin-top: -1px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+  }
+  .top-right svg { width: 27px; height: 27px; }
+  .profile-head {
+    height: 108px;
+    padding: 14px 18px 0 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .heading-copy { padding-top: 0; }
+  h1 {
+    font-size: 29px;
+    line-height: 1.08;
+    letter-spacing: -.65px;
+    margin: 0 0 4px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .student-details {
+    margin: 3px 0;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  .avatar-holder {
+    position: relative;
+    width: 114px;
+    height: 114px;
+    flex: 0 0 114px;
+    margin-top: -10px;
+  }
+  .avatar {
+    width: 114px;
+    height: 114px;
+    border: 7px solid var(--navy);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--page-blue);
+  }
+  .avatar svg { width: 100%; height: 100%; display: block; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .camera {
+    position: absolute;
+    right: -1px;
+    bottom: 0;
+    width: 37px;
+    height: 28px;
+    border: 0;
+    border-radius: 18px;
+    background: #f9fbfc;
+    display: grid;
+    place-items: center;
+  }
+  .camera svg { width: 23px; height: 23px; }
+  #photoInput { display: none; }
+
+  .content { padding: 0 8px 92px 15px; }
+  .section-title {
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: 700;
+    margin: 0 0 6px 3px;
+  }
+  .about-area, .interest-area {
+    display: block;
+    width: calc(100% - 18px);
+    border: 0;
+    outline: none;
+    resize: none;
+    border-radius: 11px;
+    background: var(--white);
+    color: #172638;
+    padding: 8px 5px;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  .about-area { height: 144px; }
+  .interest-area { height: 76px; }
+  textarea::placeholder { color: var(--muted); opacity: 1; }
+  .interests-section { margin-top: 7px; }
+  .separator {
+    border: 0;
+    border-top: 1px solid #20384d;
+    margin: 11px 0 5px;
+    width: calc(100% - 0px);
+  }
+  .search-section .section-title { margin-bottom: 8px; }
+  .search-box {
+    width: calc(100% - 10px);
+    height: 41px;
+    border-radius: 24px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    padding: 0 11px;
+  }
+  .search-box input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 18px;
+    color: #15283a;
+  }
+  .search-box input::placeholder { color: var(--muted); opacity: 1; }
+  .search-box svg { width: 28px; height: 28px; }
+  .friends-section { margin-top: 7px; }
+  .friends-section .section-title { margin-bottom: 5px; }
+  .friend-row {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 9px 0 0;
+  }
+  .friend-avatar {
+    height: 75px;
+    width: 75px;
+    flex: 0 0 75px;
+    border-radius: 50%;
+    background: var(--white);
+    display: grid;
+    place-items: center;
+  }
+  .friend-avatar svg { width: 44px; height: 44px; }
+  .friend-info { flex: 1; min-width: 0; }
+  .friend-info strong {
+    display: block;
+    font-size: 18px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .friend-info span { display: block; font-size: 17px; margin-top: 5px; }
+  .view-button, .add-button {
+    border: 0;
+    background: var(--navy);
+    color: #f4f7fa;
+    border-radius: 19px;
+    font-size: 15px;
+  }
+  .view-button { width: 91px; height: 50px; flex: 0 0 91px; }
+  .bottom-nav {
+    position: absolute;
+    height: 80px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-top: 1px solid rgba(255,255,255,.85);
+    border-radius: 28px 28px 0 0;
+    background: rgba(255,255,255,.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0 12px;
+  }
+  .bottom-nav button { width: 48px; height: 48px; }
+  .bottom-nav svg { width: 37px; height: 37px; }
+  .back {
+    position: absolute;
+    top: 59px;
+    left: 14px;
+    width: 28px;
+    height: 28px;
+  }
+  .other-profile .profile-head { padding-top: 14px; height: 133px; }
+  .other-profile .heading-copy { padding-top: 0; }
+  .other-profile .content { padding-top: 0; }
+  .other-profile .about-area { height: 144px; }
+  .other-profile .interests-section { margin-top: 8px; }
+  .add-button {
+    display: block;
+    width: 130px;
+    height: 51px;
+    margin: 34px auto 0;
+  }
+  .hidden { display: none !important; }
+  .no-results { font-size: 14px; margin: 8px 5px; color: #30475c; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid #102642;
+    outline-offset: 2px;
+  }
+  @media (max-width: 360px) {
+    .screen { width: 100vw; }
+    h1 { font-size: 26px; }
+    .avatar-holder, .avatar { width: 104px; height: 104px; }
+    .avatar-holder { flex-basis: 104px; }
+    .friend-info strong { font-size: 16px; }
+    .view-button { width: 78px; flex-basis: 78px; }
+  }
