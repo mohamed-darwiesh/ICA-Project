@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Study Planner page. ID: ________ (replace with your student ID) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="planner.css">
+</head>
+<body data-page="planner">
+  <div class="app">
+    <header class="topbar" id="topbar"></header>
+
+    <main>
+      <div class="pagehead">
+        <a class="icon-btn back" href="index.html" aria-label="Back" data-icon="back"></a>
+        <h1>Study Planner</h1>
+        <a class="icon-btn cal" href="calendar.html" aria-label="Calendar" data-icon="calendar"></a>
+      </div>
+
+      <section class="banner" aria-labelledby="bannerTitle">
+        <h2 id="bannerTitle">Stay on track, student!</h2>
+        <p>Organize your assignments, exams, and deadlines</p>
+      </section>
+
+      <div class="controls">
+        <a class="btn" href="add-task.html"><span data-icon="plus" style="display:contents"></span>Add Task</a>
+        <div class="tabs" role="tablist" aria-label="Task status">
+          <button class="tab" id="pendingTab" role="tab" data-tab="pending" aria-selected="true">Pending</button>
+          <button class="tab" id="completedTab" role="tab" data-tab="completed" aria-selected="false">Completed</button>
+        </div>
+      </div>
+
+      <ul class="tasks" id="taskList" aria-live="polite"></ul>
+    </main>
+
+    <nav class="bottomnav" id="bottomnav" aria-label="Main"></nav>
+  </div>
+  <script src="planner.js"></script>
+</body>
+</html>

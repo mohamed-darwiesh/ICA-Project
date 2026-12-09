@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Add Task page. ID: ________ (replace with your student ID) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Add Task</title>
+  <link rel="stylesheet" href="planner.css">
+</head>
+<body data-page="add">
+  <div class="app">
+    <header class="topbar" id="topbar"></header>
+
+    <main>
+      <div class="pagehead bold">
+        <a class="icon-btn back" href="study-planner.html" aria-label="Back to Study Planner" data-icon="back"></a>
+        <h1>Add Task</h1>
+        <a class="icon-btn cal" href="calendar.html" aria-label="Calendar" data-icon="calendar"></a>
+      </div>
+      <div class="rule"></div>
+
+      <form class="task-form" id="taskForm" novalidate>
+        <div class="field" data-field="title">
+          <label for="title">Task Title<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="title" name="title" type="text" placeholder="e.g. Math Quiz" maxlength="60" autocomplete="off" required>
+          <p class="error" role="alert"></p>
+        </div>
+
+        <div class="field" data-field="description">
+          <label for="description">Description</label>
+          <textarea class="input" id="description" name="description" placeholder="Optional Description..." maxlength="200"></textarea>
+        </div>
+
+        <div class="field" data-field="type">
+          <span class="label" id="typeLabel">Task Type<span class="req" aria-hidden="true">*</span></span>
+          <div class="types" role="radiogroup" aria-labelledby="typeLabel">
+            <label><input type="radio" name="type" value="Quiz"><span>Quiz</span></label>
+            <label><input type="radio" name="type" value="Assignment"><span>Assignment</span></label>
+            <label><input type="radio" name="type" value="Project"><span>Project</span></label>
+            <label><input type="radio" name="type" value="Midterm"><span>Midterm</span></label>
+            <label><input type="radio" name="type" value="Final"><span>Final</span></label>
+            <label><input type="radio" name="type" value="Homework"><span>Homework</span></label>
+          </div>
+          <p class="error" role="alert"></p>
+        </div>
+
+        <div class="field" data-field="date">
+          <label for="date">Date<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="date" name="date" type="date" required>
+          <p class="error" role="alert"></p>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn" type="submit">Add Task</button>
+        </div>
+      </form>
+    </main>
+
+    <nav class="bottomnav" id="bottomnav" aria-label="Main"></nav>
+  </div>
+  <script src="planner.js"></script>
+</body>
+</html>
