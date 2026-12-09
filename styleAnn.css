@@ -8,19 +8,25 @@
   --ink: #141b34;
   --nav: #e8ecf5;
   --on-card: #ffffff;
-  --radius: 18px;
-  --gap: 16px;
+  --radius: 20px;
+  --gap: 18px;
 }
 
 * { box-sizing: border-box; margin: 0; }
-html { height: 100%; }
+html { height: 100%; background: #222; }
+/* Phone frame: identical to the Budget page */
 body {
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: #dfe6f0;
+  font-family: system-ui, sans-serif;
   color: var(--ink);
-  min-height: 100%;
-  display: flex;
-  justify-content: center;
+  width: 360px;
+  height: calc(100vh - 40px);
+  margin: 20px auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  transform: translateZ(0);
+  background: var(--paper);
 }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
 a { color: inherit; text-decoration: none; }
@@ -31,13 +37,13 @@ svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-lineca
 .app {
   position: relative;
   width: 100%;
-  max-width: 430px;
+  max-width: 390px;
   margin: 0 auto;
-  min-height: 100vh;
+  height: 100%;
   background: var(--paper);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 0 40px rgba(20, 27, 52, .12);
+  overflow: hidden;
 }
 
 /* General icon button styling */
@@ -51,7 +57,7 @@ svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-lineca
 /* Top bar */
 .top {
   background: var(--sky);
-  height: 83px;
+  height: 83px; flex-shrink: 0;
   padding: 13px 17px 0 15px;
   display: flex; justify-content: space-between; align-items: flex-start;
 }
@@ -69,9 +75,14 @@ svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-lineca
 .top-right svg { width: 27px; height: 27px; }
 
 /* Content */
-.content { flex: 1; padding: 0 20px 28px; }
+.content {
+  flex: 1; min-height: 0;
+  padding: 0 20px 100px;          /* bottom = space for the nav bar, as in budget */
+  overflow-y: auto; scrollbar-width: none;
+}
+.content::-webkit-scrollbar { display: none; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; margin: 6px -10px 0; }
-h1 { font-size: 1.45rem; font-weight: 700; margin: 8px 0 16px; }
+h1 { font-size: 28px; font-weight: 700; margin: 8px 0 18px; }
 
 .toolbar svg { stroke-width: 1.8; }
 .back { width: 56px; height: 56px; }
@@ -143,17 +154,16 @@ h1 { font-size: 1.45rem; font-weight: 700; margin: 8px 0 16px; }
 
 /* Bottom navigation bar: floating pill, sticks to the bottom of the column */
 .bottom-nav {
-  position: sticky; bottom: 16px; margin: auto auto 16px; z-index: 5;
-  width: calc(100% - 32px); /* 16px side margins, like iOS floating tab bars */
-  height: 80px; padding: 0 12px;
+  position: absolute; bottom: 16px; left: 16px; right: 16px; z-index: 5;
+  height: 68px; padding: 0 12px;
   border: 1px solid rgba(255, 255, 255, .85);
   border-radius: 999px;
   background: var(--nav);
   box-shadow: 0 6px 20px rgba(20, 27, 52, .15);
   display: flex; align-items: center; justify-content: space-evenly;
 }
-.bottom-nav button { width: 56px; height: 56px; }
-.bottom-nav svg { width: 37px; height: 37px; }
+.bottom-nav button { width: 52px; height: 52px; }
+.bottom-nav svg { width: 32px; height: 32px; }
 .bottom-nav button:hover { background: rgba(58, 97, 153, .12); }
 .bottom-nav button.active { background: rgba(58, 97, 153, .18); color: var(--card); }
 
@@ -167,15 +177,6 @@ h1 { font-size: 1.45rem; font-weight: 700; margin: 8px 0 16px; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* Tablet / laptop: same layout, just a wider centred column */
-@media (min-width: 600px) {
-  body { padding: 24px; }
-  .app { max-width: 720px; min-height: calc(100vh - 48px); border-radius: 28px; overflow: clip; }
-  .top { padding: 13px 28px 0; }
-  .content { padding: 0 32px 32px; }
-  .bottom-nav { width: calc(100% - 64px); max-width: 560px; }
-  .toolbar { margin: 6px -10px 0; }
-}
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
