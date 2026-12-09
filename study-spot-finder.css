@@ -31,30 +31,50 @@ body {
   overflow: hidden;
 }
 
-.top-bar {
+/* General icon button styling */
+.icon-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #05090e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.icon-btn:hover { transform: scale(1.1); }
+
+/* Top bar */
+.top {
+  height: 83px;
+  padding: 13px 17px 0 15px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
+  align-items: flex-start;
 }
 
-.icon-btn {
-  background: rgba(255, 255, 255, 0.55);
-  border: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  font-size: 18px;
-  cursor: pointer;
-  text-decoration: none;
-  color: var(--navy);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 6px;
-  transition: background 0.2s, transform 0.2s;
+/* Top-left profile icon */
+.person-icon {
+  width: 29px;
+  height: 34px;
 }
-.icon-btn:hover { background: var(--offwhite); transform: scale(1.1); }
+
+/* Top-right notification and search container */
+.top-right {
+  width: 126px;
+  height: 42px;
+  margin-top: -1px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.top-right svg {
+  width: 27px;
+  height: 27px;
+}
 
 .page-title {
   font-size: 24px;
@@ -190,26 +210,32 @@ body {
 .detail-card h1 { font-size: 26px; margin-bottom: 18px; }
 .detail-card li { margin: 0 0 14px 18px; font-weight: bold; font-size: 15px; }
 
-/* Bottom nav */
+/* Bottom navigation bar */
 .bottom-nav {
   position: absolute;
-  bottom: 14px;
-  left: 16px;
-  right: 16px;
+  height: 80px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-top: 1px solid rgba(255,255,255,.85);
+  border-radius: 28px 28px 0 0;
+  background: rgba(255,255,255,.12);
   display: flex;
-  justify-content: space-around;
-  background: var(--offwhite);
-  border-radius: 26px;
-  padding: 12px 0;
-  box-shadow: 0 4px 12px rgba(23, 43, 77, 0.2);
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 12px;
 }
-.bottom-nav a {
-  font-size: 22px;
-  text-decoration: none;
-  color: var(--navy);
-  transition: transform 0.2s;
+
+/* Bottom navigation icons */
+.bottom-nav button {
+  width: 48px;
+  height: 48px;
 }
-.bottom-nav a:hover { transform: scale(1.25); }
+
+.bottom-nav svg {
+  width: 37px;
+  height: 37px;
+}
 
 /* Real phone: remove the frame */
 @media (max-width: 440px) {
