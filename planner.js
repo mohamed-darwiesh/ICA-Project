@@ -106,7 +106,7 @@ function renderShell() {
 
   // Study Planner counts as the calendar tab; Add/Edit are inside it
   const items = [
-    { href: "index.html", icon: ICONS.home, label: "Home", key: "home" },
+    { href: "home.html", icon: ICONS.home, label: "Home", key: "home" },
     { href: "study-planner.html", icon: ICONS.calendar, label: "Study Planner", key: "planner" },
     { href: "announcements.html", icon: ICONS.send, label: "Announcements", key: "announcements" },
     { href: "search.html", icon: ICONS.search, label: "Search", key: "search" },
