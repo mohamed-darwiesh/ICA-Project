@@ -1,3 +1,4 @@
+(() => {
 const homeBtn = document.getElementById("homeBtn");
 
 if (homeBtn) {
@@ -27,3 +28,5 @@ document.addEventListener("click", (event) => {
   event.stopImmediatePropagation();
   window.location.href = destination;
 }, true);
+
+})();
