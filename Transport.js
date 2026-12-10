@@ -34,6 +34,21 @@ function setActiveNavButton(button) {
   bottomNav.style.setProperty("--nav-indicator-x", indicatorX + "px");
 }
 
+function activateNavButton(button) {
+  const label = (button.getAttribute("aria-label") || "").toLowerCase();
+  const destinations = {
+    home: "home.html",
+    calendar: "study-planner.html",
+    messages: "messages.html",
+  };
+  const destination = destinations[label];
+  if (destination) {
+    window.location.href = destination;
+    return;
+  }
+  if (button.dataset.msg) showMsg(button.dataset.msg);
+}
+
 setActiveNavButton(bottomNav.querySelector(".nav-button.active"));
 
 let activePointerId = null;
@@ -68,7 +83,7 @@ function finishNavSlide(event, activate) {
   if (event.pointerId !== activePointerId) return;
 
   bottomNav.classList.remove("is-sliding");
-  if (activate && slidingButton) showMsg(slidingButton.dataset.msg);
+  if (activate && slidingButton) activateNavButton(slidingButton);
   activePointerId = null;
   slidingButton = null;
 }

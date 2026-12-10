@@ -1,0 +1,420 @@
+/* ==========================================================
+   messages.css - used by messages.html
+   Built the same way as style.css (same phone frame, same
+   colors, same buttons and cards) so it matches the other pages.
+   ========================================================== */
+
+/* ---------- 1. RESET ---------- */
+* {
+  box-sizing: border-box;   /* padding and border are counted inside the width */
+  margin: 0;                /* removes the browser's default outer spacing */
+  padding: 0;               /* removes the browser's default inner spacing */
+  font-family: "Noto Sans", "Open Sans", "Segoe UI", Arial, sans-serif; /* clean font with fallbacks */
+}
+
+a {
+  color: inherit;           /* links take the color of the text around them */
+  text-decoration: none;    /* removes the underline */
+}
+
+/* ---------- 2. PAGE + PHONE FRAME ---------- */
+body {
+  background: #222;         /* dark area around the phone */
+  display: flex;            /* lets us center the phone */
+  justify-content: center;  /* centers the phone horizontally */
+  padding: 20px;            /* space around the phone */
+}
+
+.phone {
+  position: relative;       /* the phone is the reference box for its children */
+  width: 360px;             /* phone width */
+  height: 780px;            /* phone height */
+  background: #eef5fb;      /* light blue-white screen */
+  border-radius: 24px;      /* rounded phone corners */
+  overflow-x: hidden;       /* no sideways scrolling */
+  overflow-y: auto;         /* scroll up and down inside the phone */
+  scrollbar-width: none;    /* hides the scrollbar (Firefox) */
+  display: flex;            /* stacks top bar, page and menu in a column */
+  flex-direction: column;
+  color: #1b2a4e;           /* default text color (navy) */
+}
+.phone::-webkit-scrollbar {
+  display: none;            /* hides the scrollbar (Chrome, Edge, Safari) */
+}
+
+.phone > * {
+  flex-shrink: 0;           /* parts keep their size instead of being squeezed */
+}
+
+.hidden {
+  display: none !important; /* used by the script to switch between the two profiles */
+}
+
+/* ---------- 3. ICONS ---------- */
+.icon {
+  width: 24px;              /* icon width */
+  height: 24px;             /* icon height */
+  stroke: #1b2a4e;          /* line color (navy) */
+  fill: none;               /* outline only, no fill */
+  stroke-width: 2;          /* line thickness */
+  stroke-linecap: round;    /* rounded line ends */
+  stroke-linejoin: round;   /* rounded corners */
+}
+
+/* ---------- 4. TOP BAR ---------- */
+.icon-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #05090e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.top {
+  position: sticky;         /* stays at the top while the page scrolls */
+  top: 0;
+  z-index: 5;
+  height: 83px;
+  padding: 13px 17px 0 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #eef5fb;      /* same as the screen, so content never shows through */
+}
+
+.person-icon {
+  width: 29px;
+  height: 34px;
+}
+
+/* ---------- 5. BUTTONS ---------- */
+.btn {
+  display: inline-flex;     /* works for both <a> and <button> */
+  align-items: center;      /* centers the text vertically */
+  justify-content: center;  /* centers the text horizontally */
+  background: #1b2a4e;      /* navy button */
+  color: #fff;              /* white text */
+  border: none;             /* no border */
+  border-radius: 12px;      /* rounded corners */
+  height: 40px;             /* button height */
+  padding: 0 22px;          /* left and right spacing */
+  font-size: 15px;          /* text size */
+  font-weight: 600;         /* semi-bold text */
+  cursor: pointer;          /* hand cursor on hover */
+}
+
+.btn:hover {
+  background: #2a3f6e;      /* slightly lighter navy on hover */
+}
+
+.btn:disabled {
+  opacity: 0.75;            /* "Request sent" looks greyed out */
+  cursor: default;          /* no hand cursor once it was clicked */
+}
+
+/* ---------- 6. CHAT LIST ---------- */
+.page-title {
+  padding: 0 16px 12px;     /* aligned with the cards */
+  font-size: 26px;          /* page name */
+  font-weight: 600;         /* semi-bold */
+}
+
+.toolbar {
+  padding: 0 16px 14px;     /* sides and space under the search field */
+}
+
+.toolbar input {
+  width: 100%;              /* full width */
+  height: 40px;             /* field height */
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82c4' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M16.5 16.5L21 21'/%3E%3C/svg%3E") no-repeat 12px center / 18px; /* white field with a small blue search icon on the left */
+  border: 1.5px solid #a9d0ea; /* blue outline */
+  border-radius: 12px;      /* rounded corners */
+  padding: 0 12px 0 38px;   /* left padding leaves room for the icon */
+  font-size: 14px;          /* text size */
+  color: #1b2a4e;           /* typed text color */
+  outline: none;            /* removes the default focus outline */
+}
+
+.toolbar input::placeholder {
+  color: #3b82c4;           /* blue "Search" hint */
+}
+
+.toolbar input:focus {
+  border-color: #3b82c4;    /* darker outline while typing */
+}
+
+.chat-list {
+  display: flex;            /* cards in one column */
+  flex-direction: column;
+  gap: 12px;                /* space between cards */
+  padding: 0 16px 16px;     /* sides and room above the menu */
+}
+
+.chat-item {
+  display: flex;            /* avatar | text | time + badge */
+  align-items: center;
+  gap: 12px;                /* space between the parts */
+  width: 100%;
+  padding: 12px;            /* inner spacing */
+  text-align: left;         /* buttons center text by default */
+  background: #fff;         /* white card */
+  border: 1.5px solid #b9dcf1; /* light blue outline */
+  border-radius: 18px;      /* rounded card */
+  color: inherit;
+  cursor: pointer;
+}
+
+.chat-item:hover {
+  background: #f6fbff;      /* very light blue tint on hover */
+}
+
+.chat-avatar {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;           /* never squeezed */
+  border-radius: 50%;       /* round */
+  background: #cfe3f2;      /* light blue circle */
+  display: grid;            /* centers the initials */
+  place-items: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chat-text {
+  flex: 1;                  /* takes the space between avatar and time */
+  min-width: 0;             /* lets long text shrink instead of overflowing */
+}
+
+.chat-name {
+  display: block;
+  font-size: 15px;          /* student name */
+  font-weight: 500;         /* medium weight */
+}
+
+.chat-preview {
+  display: block;
+  margin-top: 4px;          /* space under the name */
+  font-size: 12px;          /* small text */
+  color: #4a7db5;           /* blue text */
+  white-space: nowrap;      /* one line only */
+  overflow: hidden;         /* long messages are cut */
+  text-overflow: ellipsis;  /* ...with three dots */
+}
+
+.chat-side {
+  display: flex;            /* time above the badge */
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;           /* never squeezed */
+}
+
+.chat-time {
+  font-size: 11px;          /* small time label */
+  color: #4a7db5;           /* blue text */
+}
+
+.badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;      /* pill shape */
+  background: #1b2a4e;      /* navy badge */
+  color: #fff;              /* white number */
+  font-size: 11px;
+  font-weight: 600;
+  display: grid;            /* centers the number */
+  place-items: center;
+}
+
+/* Unread chats are bolder */
+.chat-item.unread .chat-name { font-weight: 700; }
+.chat-item.unread .chat-preview { color: #1b2a4e; font-weight: 600; }
+
+.no-results {
+  margin: 10px 20px;        /* spacing around the message */
+  font-size: 14px;          /* text size */
+  color: #4a7db5;           /* blue text */
+}
+
+/* ---------- 7. CONVERSATION ---------- */
+#chatView {
+  display: flex;            /* header, messages, then the message box */
+  flex-direction: column;
+  flex: 1 0 auto;           /* fills the phone so the message box sits at the bottom */
+}
+
+.chat-head {
+  position: sticky;         /* stays at the top while the messages scroll */
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 12px 12px;
+  background: #eef5fb;      /* same as the screen */
+  border-bottom: 1.5px solid #b9dcf1; /* light blue divider */
+}
+
+.back {
+  width: 36px;              /* tappable area */
+  height: 36px;
+}
+
+.chat-head .chat-avatar {
+  width: 40px;              /* smaller avatar in the header */
+  height: 40px;
+  flex-basis: 40px;
+  font-size: 14px;
+}
+
+.chat-head strong {
+  display: block;
+  font-size: 16px;          /* student name */
+  font-weight: 600;         /* semi-bold */
+}
+
+.chat-head span {
+  display: block;
+  font-size: 12px;          /* faculty */
+  color: #4a7db5;           /* blue text */
+}
+
+.chat-body {
+  display: flex;            /* messages in one column */
+  flex-direction: column;
+  gap: 8px;                 /* space between messages */
+  padding: 14px 16px;       /* sides and spacing */
+}
+
+.day {
+  align-self: center;       /* centered label, like "Today" */
+  margin-bottom: 4px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: #cfe3f2;      /* light blue pill */
+  font-size: 11px;
+}
+
+.bubble {
+  max-width: 78%;           /* a message never fills the whole width */
+  padding: 9px 13px;        /* inner spacing */
+  border-radius: 18px;      /* rounded bubble */
+  font-size: 14px;          /* text size */
+  line-height: 1.4;         /* space between lines */
+  overflow-wrap: anywhere;  /* very long words wrap instead of overflowing */
+}
+
+.bubble.them {
+  align-self: flex-start;   /* received: left side */
+  background: #fff;         /* white bubble */
+  border: 1.5px solid #b9dcf1; /* light blue outline */
+  border-bottom-left-radius: 4px; /* small "tail" corner */
+}
+
+.bubble.me {
+  align-self: flex-end;     /* sent: right side */
+  background: #4a77a8;      /* mid blue bubble */
+  color: #fff;              /* white text */
+  border-bottom-right-radius: 4px; /* small "tail" corner */
+}
+
+.bubble time {
+  display: block;
+  margin-top: 3px;          /* space under the text */
+  font-size: 10px;          /* tiny time label */
+  text-align: right;
+  opacity: 0.7;
+}
+
+.composer {
+  position: sticky;         /* stays at the bottom while the messages scroll */
+  bottom: 0;
+  z-index: 5;
+  margin-top: auto;         /* pushes it down on short conversations */
+  display: flex;            /* field and send button in a row */
+  gap: 8px;
+  padding: 10px 16px 16px;
+  background: #eef5fb;      /* same as the screen */
+}
+
+.composer input {
+  flex: 1;                  /* takes all the leftover width */
+  min-width: 0;             /* lets the field shrink instead of overflowing */
+  height: 40px;             /* field height */
+  background: #fff;         /* white field */
+  border: 1.5px solid #a9d0ea; /* blue outline */
+  border-radius: 12px;      /* rounded corners */
+  padding: 0 12px;          /* inner spacing */
+  font-size: 14px;          /* text size */
+  color: #1b2a4e;           /* typed text color */
+  outline: none;            /* removes the default focus outline */
+}
+
+.composer input:focus {
+  border-color: #3b82c4;    /* darker outline while typing */
+}
+
+.composer input::placeholder {
+  color: #3b82c4;           /* blue hint text */
+}
+
+.composer .btn {
+  width: 44px;              /* square send button */
+  padding: 0;
+}
+
+.composer .icon {
+  width: 20px;              /* small paper-plane icon */
+  height: 20px;
+  stroke: #fff;             /* white icon on the navy button */
+}
+
+/* ---------- 8. BOTTOM MENU ---------- */
+.bottom-nav {
+  position: sticky;         /* floats at the bottom of the phone while scrolling */
+  bottom: 16px;
+  z-index: 5;
+  margin: auto 16px 16px;   /* auto pushes it down on short pages */
+  height: 68px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;     /* pill shape */
+  background: #e8ecf5;
+  box-shadow: 0 6px 20px rgba(20, 27, 52, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly; /* icons are spaced evenly and symmetrically */
+}
+
+.bottom-nav button {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;       /* round hover circle */
+  transition: background 0.2s;
+}
+
+.bottom-nav .icon {
+  width: 32px;              /* menu icon size */
+  height: 32px;
+}
+
+.bottom-nav button:hover {
+  background: rgba(58, 97, 153, 0.12); /* light blue circle on hover */
+}
+
+
+.bottom-nav button.active {
+  background: rgba(58, 97, 153, 0.18); /* current page */
+  color: #3a6199;
+}
+
+/* ---------- 9. KEYBOARD FOCUS ---------- */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1b2a4e;
+  outline-offset: 2px;
+}

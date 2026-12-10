@@ -144,10 +144,12 @@ h1 {
 }
 
 .location-row {
-  height: 41px;
+  min-height: 48px;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 8px;
 }
 
 .location-button,
@@ -181,7 +183,7 @@ h1 {
 .map-card {
   position: relative;
   width: 100%;
-  height: 180px;
+  height: 170px;
   padding: 0;
   overflow: hidden;
   border: 0;
@@ -196,7 +198,7 @@ h1 {
 }
 
 .section-heading {
-  margin: 13px 0 5px;
+  margin: 12px 0 8px;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -215,16 +217,16 @@ h1 {
 
 .student-list {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .student-card {
-  min-height: 65px;
-  padding: 7px 8px;
+  min-height: 68px;
+  padding: 8px 9px;
   display: grid;
   grid-template-columns: 43px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   border-radius: 9px;
   background: #b8d9ec;
 }
@@ -580,4 +582,40 @@ h1 {
     padding-right: 14px;
     padding-left: 14px;
   }
+}
+
+/* Keep Carpooling's navigation stationary while its main content scrolls. */
+body > main.app.carpool-app {
+  display: flex;
+  flex-direction: column;
+  height: 780px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body > main.app.carpool-app > .top-bar {
+  flex: 0 0 68px;
+}
+
+body > main.app.carpool-app > .content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 100px;
+  overscroll-behavior: contain;
+}
+
+body > main.app.carpool-app > .status-message {
+  position: absolute;
+  right: 12px;
+  bottom: 90px;
+  left: 12px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+}
+
+@media (max-height: 780px) {
+  body > main.app.carpool-app { height: 100dvh; }
 }

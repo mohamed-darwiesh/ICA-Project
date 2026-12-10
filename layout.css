@@ -1,71 +1,57 @@
-/* General icon button styling */
-.icon-btn {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #05090e;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
+/* Budget page shell and navigation. The shared phone frame is in app-unify.css. */
+body { color: var(--navy); }
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 84px 20px 104px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--bg, #f5f5f5);
 }
+.app::-webkit-scrollbar { display: none; }
 
-.top .icon-btn, .bottom-nav .icon-btn { color: #05090e; }
+.icon-btn, .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; }
+.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.icon-btn:hover, .close-btn:hover { opacity: .65; }
 
-/* page background + space so content isn't hidden behind the bars */
-body {
-  background: linear-gradient(180deg, #d6e6f5 0%, #e8f3ee 100%) fixed;
-}
-
-/* TOP BAR (now fixed, stays in place) */
 .top {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 390px;
-  z-index: 50;
-  background: #d6e6f5;
-  height: 83px;
-  padding: 13px 17px 0 15px;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: 76px;
+  padding: 14px 16px;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
+  background: var(--light-blue, #d6e6f5);
 }
-
 .person-icon { width: 29px; height: 34px; }
+.top-right { display: none; }
 
-.top-right {
-  width: 126px;
-  height: 42px;
-  margin-top: -1px;
-  border: 1px solid rgba(255,255,255,.8);
-  border-radius: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-}
-
-.top-right svg { width: 27px; height: 27px; }
-
-/* BOTTOM BAR (now solid, not transparent) */
 .bottom-nav {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 390px;
-  height: 80px;
-  bottom: 0;
-  z-index: 50;
-  border-top: 1px solid rgba(255,255,255,.85);
-  border-radius: 28px 28px 0 0;
-  background: #d6e6f5;
+  position: absolute;
+  z-index: 30;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  width: auto;
+  height: 68px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-evenly;
-  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 999px;
+  background: #e8ecf5;
+  box-shadow: 0 6px 20px rgba(20,27,52,.15);
 }
-
-.bottom-nav button { width: 48px; height: 48px; }
-.bottom-nav svg { width: 37px; height: 37px; }
+.bottom-nav button { width: 52px; height: 52px; border-radius: 50%; }
+.bottom-nav svg { width: 32px; height: 32px; }
+.bottom-nav button:hover { background: rgba(58,97,153,.12); }
+.bottom-nav button.active { background: rgba(58,97,153,.18); color: #3a6199; }

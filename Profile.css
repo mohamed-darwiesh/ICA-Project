@@ -1,241 +1,425 @@
+/* ==========================================================
+   Profile.css - used by student-profile.html
+   Built the same way as style.css (same phone frame, same
+   colors, same buttons and cards) so it matches the other pages.
+   ========================================================== */
 
-  * { box-sizing: border-box; }
-  :root {
-    --page-blue: #b9dcef;
-    --navy: #102642;
-    --white: #f7fafc;
-    --muted: #aab2b9;
-  }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #242424;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #05090e;
-  }
-  /* The artboard matches the proportions of the Figma mobile frame. */
-  .screen {
-    width: 360px;
-    height: 778px;
-    position: relative;
-    overflow: hidden;
-    background: var(--page-blue);
-  }
-  button, input, textarea { font: inherit; }
-  button { cursor: pointer; }
-  .top {
-    height: 83px;
-    padding: 13px 17px 0 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-  .icon-btn {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #05090e;
-    display: grid;
-    place-items: center;
-  }
-  .person-icon { width: 29px; height: 34px; }
-  .top-right {
-    width: 126px;
-    height: 42px;
-    margin-top: -1px;
-    border: 1px solid rgba(255,255,255,.8);
-    border-radius: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-  }
-  .top-right svg { width: 27px; height: 27px; }
-  .profile-head {
-    height: 108px;
-    padding: 14px 18px 0 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-  .heading-copy { padding-top: 0; }
-  h1 {
-    font-size: 29px;
-    line-height: 1.08;
-    letter-spacing: -.65px;
-    margin: 0 0 4px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .student-details {
-    margin: 3px 0;
-    font-size: 18px;
-    line-height: 1.25;
-  }
-  .avatar-holder {
-    position: relative;
-    width: 114px;
-    height: 114px;
-    flex: 0 0 114px;
-    margin-top: -10px;
-  }
-  .avatar {
-    width: 114px;
-    height: 114px;
-    border: 7px solid var(--navy);
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--page-blue);
-  }
-  .avatar svg { width: 100%; height: 100%; display: block; }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .camera {
-    position: absolute;
-    right: -1px;
-    bottom: 0;
-    width: 37px;
-    height: 28px;
-    border: 0;
-    border-radius: 18px;
-    background: #f9fbfc;
-    display: grid;
-    place-items: center;
-  }
-  .camera svg { width: 23px; height: 23px; }
-  #photoInput { display: none; }
+/* ---------- 1. RESET ---------- */
+* {
+  box-sizing: border-box;   /* padding and border are counted inside the width */
+  margin: 0;                /* removes the browser's default outer spacing */
+  padding: 0;               /* removes the browser's default inner spacing */
+  font-family: "Noto Sans", "Open Sans", "Segoe UI", Arial, sans-serif; /* clean font with fallbacks */
+}
 
-  .content { padding: 0 8px 92px 15px; }
-  .section-title {
-    font-size: 22px;
-    line-height: 1.15;
-    font-weight: 700;
-    margin: 0 0 6px 3px;
-  }
-  .about-area, .interest-area {
-    display: block;
-    width: calc(100% - 18px);
-    border: 0;
-    outline: none;
-    resize: none;
-    border-radius: 11px;
-    background: var(--white);
-    color: #172638;
-    padding: 8px 5px;
-    font-size: 18px;
-    line-height: 1.2;
-  }
-  .about-area { height: 144px; }
-  .interest-area { height: 76px; }
-  textarea::placeholder { color: var(--muted); opacity: 1; }
-  .interests-section { margin-top: 7px; }
-  .separator {
-    border: 0;
-    border-top: 1px solid #20384d;
-    margin: 11px 0 5px;
-    width: calc(100% - 0px);
-  }
-  .search-section .section-title { margin-bottom: 8px; }
-  .search-box {
-    width: calc(100% - 10px);
-    height: 41px;
-    border-radius: 24px;
-    background: var(--white);
-    display: flex;
-    align-items: center;
-    padding: 0 11px;
-  }
-  .search-box input {
-    min-width: 0;
-    flex: 1;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    font-size: 18px;
-    color: #15283a;
-  }
-  .search-box input::placeholder { color: var(--muted); opacity: 1; }
-  .search-box svg { width: 28px; height: 28px; }
-  .friends-section { margin-top: 7px; }
-  .friends-section .section-title { margin-bottom: 5px; }
-  .friend-row {
-    height: 76px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0 9px 0 0;
-  }
-  .friend-avatar {
-    height: 75px;
-    width: 75px;
-    flex: 0 0 75px;
-    border-radius: 50%;
-    background: var(--white);
-    display: grid;
-    place-items: center;
-  }
-  .friend-avatar svg { width: 44px; height: 44px; }
-  .friend-info { flex: 1; min-width: 0; }
-  .friend-info strong {
-    display: block;
-    font-size: 18px;
-    line-height: 1.15;
-    white-space: nowrap;
-  }
-  .friend-info span { display: block; font-size: 17px; margin-top: 5px; }
-  .view-button, .add-button {
-    border: 0;
-    background: var(--navy);
-    color: #f4f7fa;
-    border-radius: 19px;
-    font-size: 15px;
-  }
-  .view-button { width: 91px; height: 50px; flex: 0 0 91px; }
-  .bottom-nav {
-    position: absolute;
-    height: 80px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border-top: 1px solid rgba(255,255,255,.85);
-    border-radius: 28px 28px 0 0;
-    background: rgba(255,255,255,.12);
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    padding: 0 12px;
-  }
-  .bottom-nav button { width: 48px; height: 48px; }
-  .bottom-nav svg { width: 37px; height: 37px; }
-  .back {
-    position: absolute;
-    top: 59px;
-    left: 14px;
-    width: 28px;
-    height: 28px;
-  }
-  .other-profile .profile-head { padding-top: 14px; height: 133px; }
-  .other-profile .heading-copy { padding-top: 0; }
-  .other-profile .content { padding-top: 0; }
-  .other-profile .about-area { height: 144px; }
-  .other-profile .interests-section { margin-top: 8px; }
-  .add-button {
-    display: block;
-    width: 130px;
-    height: 51px;
-    margin: 34px auto 0;
-  }
-  .hidden { display: none !important; }
-  .no-results { font-size: 14px; margin: 8px 5px; color: #30475c; }
-  button:focus-visible, input:focus-visible, textarea:focus-visible {
-    outline: 2px solid #102642;
-    outline-offset: 2px;
-  }
-  @media (max-width: 360px) {
-    .screen { width: 100vw; }
-    h1 { font-size: 26px; }
-    .avatar-holder, .avatar { width: 104px; height: 104px; }
-    .avatar-holder { flex-basis: 104px; }
-    .friend-info strong { font-size: 16px; }
-    .view-button { width: 78px; flex-basis: 78px; }
-  }
+a {
+  color: inherit;           /* links take the color of the text around them */
+  text-decoration: none;    /* removes the underline */
+}
+
+/* ---------- 2. PAGE + PHONE FRAME ---------- */
+body {
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #222;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.phone {
+  position: relative;       /* the phone is the reference box for its children */
+  width: 360px;             /* phone width */
+  height: min(780px, calc(100dvh - 40px));
+  min-height: 0;
+  background: #eef5fb;      /* light blue-white screen */
+  border-radius: 24px;      /* rounded phone corners */
+  overflow-x: hidden;       /* no sideways scrolling */
+  overflow-y: hidden;       /* profile content scrolls independently of the fixed bars */
+  scrollbar-width: none;    /* hides the scrollbar (Firefox) */
+  display: flex;            /* stacks top bar, page and menu in a column */
+  flex-direction: column;
+  color: #1b2a4e;           /* default text color (navy) */
+}
+
+/* Keep the profile header and bottom navigation stationary while each profile scrolls. */
+.phone > .top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+}
+
+.phone > #mainProfile,
+.phone > #studentProfile {
+  position: absolute;
+  top: 68px;
+  right: 0;
+  bottom: 96px;
+  left: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.phone > #mainProfile::-webkit-scrollbar,
+.phone > #studentProfile::-webkit-scrollbar { display: none; }
+
+.phone > .bottom-nav {
+  position: absolute;
+  z-index: 30;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
+  margin: 0;
+}
+
+@media (max-width: 360px) {
+  body { padding: 0; }
+  .phone { width: 100vw; height: 100dvh; border-radius: 0; }
+}
+.phone::-webkit-scrollbar {
+  display: none;            /* hides the scrollbar (Chrome, Edge, Safari) */
+}
+
+.phone > * {
+  flex-shrink: 0;           /* parts keep their size instead of being squeezed */
+}
+
+.hidden {
+  display: none !important; /* used by the script to switch between the two profiles */
+}
+
+/* ---------- 3. ICONS ---------- */
+.icon {
+  width: 24px;              /* icon width */
+  height: 24px;             /* icon height */
+  stroke: #1b2a4e;          /* line color (navy) */
+  fill: none;               /* outline only, no fill */
+  stroke-width: 2;          /* line thickness */
+  stroke-linecap: round;    /* rounded line ends */
+  stroke-linejoin: round;   /* rounded corners */
+}
+
+/* ---------- 4. TOP BAR ---------- */
+.icon-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #05090e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.top {
+  position: sticky;         /* stays at the top while the page scrolls */
+  top: 0;
+  z-index: 5;
+  height: 83px;
+  padding: 13px 17px 0 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #eef5fb;      /* same as the screen, so content never shows through */
+}
+
+.person-icon {
+  width: 29px;
+  height: 34px;
+}
+
+/* ---------- 5. BUTTONS ---------- */
+.btn {
+  display: inline-flex;     /* works for both <a> and <button> */
+  align-items: center;      /* centers the text vertically */
+  justify-content: center;  /* centers the text horizontally */
+  background: #1b2a4e;      /* navy button */
+  color: #fff;              /* white text */
+  border: none;             /* no border */
+  border-radius: 12px;      /* rounded corners */
+  height: 40px;             /* button height */
+  padding: 0 22px;          /* left and right spacing */
+  font-size: 15px;          /* text size */
+  font-weight: 600;         /* semi-bold text */
+  cursor: pointer;          /* hand cursor on hover */
+}
+
+.btn:hover {
+  background: #2a3f6e;      /* slightly lighter navy on hover */
+}
+
+.btn:disabled {
+  opacity: 0.75;            /* "Request sent" looks greyed out */
+  cursor: default;          /* no hand cursor once it was clicked */
+}
+
+/* ---------- 6. PROFILE HEADER (name, ID, faculty, photo) ---------- */
+.profile-head {
+  display: flex;            /* text on the left, photo on the right */
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;                /* space between text and photo */
+  padding: 4px 16px 14px;   /* top, sides, bottom */
+}
+
+.profile-head h1 {
+  font-size: 26px;          /* name */
+  font-weight: 700;         /* bold */
+  line-height: 1.1;         /* tight lines */
+  margin-bottom: 6px;       /* space under the name */
+  white-space: nowrap;      /* keeps the name on one line */
+}
+
+.student-details {
+  font-size: 15px;          /* ID and faculty lines */
+  margin-top: 3px;          /* space between the two lines */
+}
+
+.avatar-holder {
+  position: relative;       /* the camera button is placed inside this box */
+  width: 100px;             /* photo width */
+  height: 100px;            /* photo height */
+  flex: 0 0 100px;          /* never squeezed */
+}
+
+.avatar {
+  width: 100%;              /* fills the holder */
+  height: 100%;
+  border: 6px solid #1b2a4e; /* navy ring */
+  border-radius: 50%;       /* round photo */
+  overflow: hidden;         /* clips the picture to the circle */
+  background: #b9d9ee;      /* light blue behind the silhouette */
+}
+
+.avatar svg {
+  width: 100%;              /* silhouette fills the circle */
+  height: 100%;
+  display: block;
+  fill: #1b2a4e;            /* navy silhouette */
+}
+
+.avatar img {
+  width: 100%;              /* uploaded photo fills the circle */
+  height: 100%;
+  object-fit: cover;        /* fills the box without stretching */
+  display: block;
+}
+
+.camera {
+  position: absolute;       /* bottom-right corner of the photo */
+  right: -2px;
+  bottom: 0;
+  width: 36px;
+  height: 28px;
+  background: #fff;         /* white pill */
+  border: 1.5px solid #b9dcf1; /* light blue outline */
+  border-radius: 18px;      /* pill shape */
+  display: grid;            /* centers the icon */
+  place-items: center;
+  cursor: pointer;
+}
+
+.camera .icon {
+  width: 18px;              /* small camera icon */
+  height: 18px;
+}
+
+#photoInput {
+  display: none;            /* the real file field is hidden, the camera label opens it */
+}
+
+/* ---------- 7. SECTIONS (About Me, Interests...) ---------- */
+.content {
+  padding: 0 16px 16px;     /* side spacing and room above the menu */
+}
+
+.section-title {
+  font-size: 20px;          /* section title */
+  font-weight: 600;         /* semi-bold */
+  margin: 14px 0 6px;       /* space above and below */
+}
+
+/* Text boxes (editable on your profile, read-only on a friend's profile) */
+.field {
+  display: block;           /* one box per line */
+  width: 100%;              /* full width of the page */
+  background: #fff;         /* white box */
+  border: 1.5px solid #a9d0ea; /* blue outline */
+  border-radius: 12px;      /* rounded corners */
+  padding: 10px 12px;       /* inner spacing */
+  font-size: 14px;          /* text size */
+  line-height: 1.4;         /* space between lines */
+  color: #1b2a4e;           /* typed text color */
+  resize: none;             /* removes the drag handle */
+  outline: none;            /* removes the default focus outline */
+  overflow: auto;           /* long text scrolls inside the box */
+}
+
+.field:focus {
+  border-color: #3b82c4;    /* darker outline while typing */
+}
+
+.field::placeholder {
+  color: #3b82c4;           /* blue hint text */
+}
+
+.field-large { height: 130px; }  /* About Me */
+.field-small { height: 76px; }   /* My Interests */
+
+.separator {
+  border: 0;                /* removes the default line */
+  border-top: 1.5px solid #b9dcf1; /* light blue divider */
+  margin: 18px 0 0;         /* space above the divider */
+}
+
+/* ---------- 8. FIND STUDENTS (search field) ---------- */
+.search-box {
+  display: flex;            /* icon and field in a row */
+  align-items: center;
+  gap: 8px;                 /* space between icon and field */
+  height: 40px;             /* field height */
+  padding: 0 12px;          /* inner spacing */
+  background: #fff;         /* white field */
+  border: 1.5px solid #a9d0ea; /* blue outline */
+  border-radius: 12px;      /* rounded corners */
+}
+
+.search-box:focus-within {
+  border-color: #3b82c4;    /* darker outline while typing */
+}
+
+.search-box .icon {
+  width: 18px;              /* small blue search icon */
+  height: 18px;
+  stroke: #3b82c4;
+  flex-shrink: 0;           /* never squeezed */
+}
+
+.search-box input {
+  flex: 1;                  /* takes all the leftover width */
+  min-width: 0;             /* lets the field shrink instead of overflowing */
+  height: 100%;
+  border: 0;                /* the box already has the outline */
+  outline: none;            /* removes the default focus outline */
+  background: transparent;  /* the box is already white */
+  font-size: 14px;          /* text size */
+  color: #1b2a4e;           /* typed text color */
+}
+
+.search-box input::placeholder {
+  color: #3b82c4;           /* blue hint text */
+}
+
+/* ---------- 9. FRIEND CARD ---------- */
+.friend-row {
+  display: flex;            /* photo | text | button */
+  align-items: center;
+  gap: 12px;                /* space between the parts */
+  padding: 12px;            /* inner spacing */
+  background: #fff;         /* white card */
+  border: 1.5px solid #b9dcf1; /* light blue outline */
+  border-radius: 18px;      /* rounded card */
+}
+
+.friend-avatar {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;           /* never squeezed */
+  border-radius: 50%;       /* round */
+  background: #cfe3f2;      /* light blue circle */
+  display: grid;            /* centers the icon */
+  place-items: center;
+}
+
+.friend-avatar .icon {
+  width: 32px;              /* person icon inside the circle */
+  height: 32px;
+}
+
+.friend-info {
+  flex: 1;                  /* takes the space between photo and button */
+  min-width: 0;             /* lets long names shrink instead of overflowing */
+}
+
+.friend-info strong {
+  display: block;
+  font-size: 15px;          /* name */
+  font-weight: 500;         /* medium weight */
+}
+
+.friend-info span {
+  display: block;
+  margin-top: 4px;          /* space under the name */
+  font-size: 12px;          /* small text */
+  color: #4a7db5;           /* blue text */
+}
+
+.friend-row .btn {
+  flex: 0 0 76px;           /* View button keeps its width */
+  padding: 0;               /* text is centered, so no side padding needed */
+}
+
+.no-results {
+  margin: 10px 4px;         /* spacing around the message */
+  font-size: 14px;          /* text size */
+  color: #4a7db5;           /* blue text */
+}
+
+/* ---------- 10. FRIEND'S PROFILE ---------- */
+.back {
+  width: 36px;              /* tappable area */
+  height: 36px;
+  margin: 0 0 0 12px;       /* small gap from the left edge */
+}
+
+.add-button {
+  display: flex;            /* centers the text */
+  width: 130px;             /* button width */
+  margin: 28px auto 0;      /* centered, with space above */
+}
+
+/* ---------- 11. BOTTOM MENU ---------- */
+.bottom-nav {
+  position: sticky;         /* floats at the bottom of the phone while scrolling */
+  bottom: 16px;
+  z-index: 5;
+  margin: auto 16px 16px;   /* auto pushes it down on short pages */
+  height: 68px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;     /* pill shape */
+  background: #e8ecf5;
+  box-shadow: 0 6px 20px rgba(20, 27, 52, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly; /* icons are spaced evenly and symmetrically */
+}
+
+.bottom-nav button {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;       /* round hover circle */
+  transition: background 0.2s;
+}
+
+.bottom-nav .icon {
+  width: 32px;              /* menu icon size */
+  height: 32px;
+}
+
+.bottom-nav button:hover {
+  background: rgba(58, 97, 153, 0.12); /* light blue circle on hover */
+}
+
+/* ---------- 12. KEYBOARD FOCUS ---------- */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1b2a4e;
+  outline-offset: 2px;
+}

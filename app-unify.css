@@ -1,0 +1,86 @@
+/* Shared phone frame for non-weather pages. Feature styles stay page-specific. */
+html { min-height: 100%; background: #222; }
+body {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  overflow-x: hidden;
+  background: #222;
+  color: #1b2a4e;
+  font-family: "Noto Sans", "Open Sans", "Segoe UI", Arial, sans-serif;
+}
+body > .phone, body > .app, body > main.app {
+  grid-column: 1;
+  justify-self: center;
+  width: 360px;
+  max-width: 360px;
+  height: 780px;
+  min-height: 780px;
+  margin: 0;
+  border-radius: 32px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--page, var(--bg, #eef5fb));
+  color: var(--ink, #1b2a4e);
+  box-shadow: 0 20px 50px #0007;
+  position: relative;
+}
+body > .app > main { min-width: 0; }
+.top-right, .top-actions, .topbar .pill { display: none !important; }
+.bottom-nav [aria-label="Explore"], .bottom-nav [aria-label="Search"],
+.bottom-nav [data-href="search.html"], .bottomnav [aria-label="Explore"],
+.bottomnav [aria-label="Search"] { display: none !important; }
+
+/* Keep every shared nav bar the same size and anchored to its own phone frame. */
+body > main.app > .top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: none;
+  max-width: 360px;
+}
+body > .phone .bottom-nav, body > .app .bottom-nav, body > main.app .bottom-nav,
+body > .app .bottomnav {
+  position: absolute !important;
+  left: 16px !important;
+  right: 16px !important;
+  bottom: 14px !important;
+  width: auto !important;
+  max-width: none !important;
+  height: 68px !important;
+  min-height: 68px;
+  margin: 0 !important;
+  transform: none !important;
+  box-sizing: border-box;
+}
+body > .phone .bottom-nav button, body > .app .bottom-nav button,
+body > main.app .bottom-nav button, body > .app .bottomnav a {
+  flex: 0 1 52px;
+  width: 52px;
+  height: 52px;
+}
+body > .phone .bottom-nav svg, body > .app .bottom-nav svg,
+body > main.app .bottom-nav svg, body > .app .bottomnav svg {
+  width: 32px;
+  height: 32px;
+}
+body > main.app > .overlay { position: absolute; inset: 0; }
+
+@media (max-width: 360px) {
+  body { padding: 0; }
+  body > .phone, body > .app, body > main.app {
+    flex-basis: 100vw; width: 100vw; max-width: 100vw;
+    height: 100dvh; min-height: 100dvh; border-radius: 0; box-shadow: none;
+  }
+  body > main.app > .top { max-width: 100vw; }
+}
+@media (max-height: 780px) and (min-width: 361px) {
+  body { padding-top: 0; padding-bottom: 0; }
+  body > .phone, body > .app, body > main.app { height: 100dvh; min-height: 100dvh; }
+}

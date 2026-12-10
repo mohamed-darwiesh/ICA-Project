@@ -53,8 +53,11 @@ const bottomBar = `
   </button>
 </nav>`;
 
-document.body.insertAdjacentHTML("afterbegin", topBar);
-document.body.insertAdjacentHTML("beforeend", bottomBar);
+// Keep shared navigation inside the budget phone frame so its fixed-position
+// layout is measured against the app instead of the full browser window.
+const appFrame = document.querySelector("main.app, .phone") || document.body;
+appFrame.insertAdjacentHTML("afterbegin", topBar);
+appFrame.insertAdjacentHTML("beforeend", bottomBar);
 
 document.getElementById("homeBtn").addEventListener("click", function () {
   window.location.href = "home.html";

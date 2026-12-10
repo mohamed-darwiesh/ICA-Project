@@ -1,0 +1,49 @@
+/* Shared dimensions for the app's persistent header and bottom navigation. */
+.top,
+.topbar,
+.top-bar {
+  box-sizing: border-box;
+  height: 68px !important;
+  min-height: 68px;
+  padding: 8px 16px !important;
+}
+
+.bottom-nav,
+.bottomnav {
+  box-sizing: border-box;
+  height: 68px !important;
+  min-height: 68px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 999px;
+  background: #e8ecf5;
+  box-shadow: 0 6px 20px rgba(20, 27, 52, .15);
+}
+
+.top-bar { flex-basis: 68px !important; }
+
+.bottom-nav button,
+.bottomnav a {
+  width: 52px;
+  height: 52px;
+}
+
+.bottom-nav svg,
+.bottomnav svg {
+  width: 32px;
+  height: 32px;
+}
+
+.carpool-app .bottom-nav::before { display: none; }
+.carpool-app .bottom-nav .nav-button {
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: #1b2a4e;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.carpool-app .bottom-nav .nav-button.active {
+  background: rgba(58, 97, 153, .18);
+  color: #3a6199;
+}

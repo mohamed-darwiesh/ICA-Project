@@ -21,7 +21,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      width: min(100vw, 390px);
+      width: min(100vw, 360px);
       height: 100vh;
       max-height: 780px;
       overflow: hidden;
@@ -51,34 +51,24 @@
       align-items: flex-start;
     }
     .person-icon { width: 29px; height: 34px; }
-    .top-right {
-      width: 126px;
-      height: 42px;
-      margin-top: -1px;
-      border: 1px solid rgba(255,255,255,.8);
-      border-radius: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-evenly;
-    }
-    .top-right svg { width: 27px; height: 27px; }
     .bottom-nav {
       position: absolute;
-      height: 80px;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      border-top: 1px solid rgba(255,255,255,.85);
-      border-radius: 28px 28px 0 0;
-      background: rgba(255,255,255,.12);
+      height: 68px;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 999px;
+      background: #e8ecf5;
+      box-shadow: 0 6px 20px rgba(20,27,52,.15);
       display: flex;
       align-items: center;
       justify-content: space-evenly;
       padding: 0 12px;
     }
-    .bottom-nav button { width: 48px; height: 48px; transition: transform .15s; }
+    .bottom-nav button { width: 52px; height: 52px; transition: transform .15s; }
     .bottom-nav button:hover { transform: scale(1.15); }
-    .bottom-nav svg { width: 37px; height: 37px; }
+    .bottom-nav svg { width: 32px; height: 32px; }
     /* ================================================= */
 
     /* Screens */
@@ -142,13 +132,13 @@
     .alert p { font-size: 13px; }
     #unavailable { background: var(--sky); }
 
-    @media (max-width: 420px) { .phone { border-radius: 0; max-height: none; } }
   </style>
+  <link rel="stylesheet" href="bars.css">
 </head>
 <body>
   <main class="phone">
 
-    <!-- Top icons (shared with the team) -->
+    <!-- Top bar -->
     <header class="top">
       <!-- Top-left profile icon -->
       <button class="icon-btn" aria-label="Profile" id="profileBtn">
@@ -158,21 +148,6 @@
         </svg>
       </button>
 
-      <!-- Top-right notification and search icons -->
-      <div class="top-right">
-        <button class="icon-btn" aria-label="Notifications">
-          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M7 19.5h14c-1.5-2-2-3.2-2-7.5a5 5 0 0 0-10 0c0 4.3-.5 5.5-2 7.5Z"/>
-            <path d="M11 22c.6 1.5 1.4 2 3 2s2.4-.5 3-2"/>
-          </svg>
-        </button>
-        <button class="icon-btn" aria-label="Search" data-go="search">
-          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="m19 19 7 7"/>
-          </svg>
-        </button>
-      </div>
     </header>
 
     <!-- Screen 1: Search -->
@@ -243,13 +218,6 @@
         </svg>
       </button>
 
-      <!-- Explore / Search -->
-      <button class="icon-btn" aria-label="Explore" data-go="search">
-        <svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="17" cy="17" r="13"/>
-          <path d="m27 27 8 8"/>
-        </svg>
-      </button>
     </nav>
   </main>
 

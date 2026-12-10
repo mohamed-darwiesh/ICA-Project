@@ -5,25 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Student Profile</title>
 <link rel="stylesheet" href="Profile.css">
+  <link rel="stylesheet" href="bars.css">
 </head>
 <body>
-<main class="screen">
+<main class="phone">
+
+  <!-- Top bar: only the profile icon -->
   <header class="top">
     <button class="icon-btn" aria-label="Profile" id="profileBtn">
-      <svg class="person-icon" viewBox="0 0 28 34" fill="none" stroke="currentColor" stroke-width="2.2">
+      <svg class="icon person-icon" viewBox="0 0 28 34">
         <circle cx="14" cy="8" r="6.2"/><path d="M3 32v-3.2c0-6 4.7-9.2 11-9.2s11 3.2 11 9.2V32z"/>
       </svg>
     </button>
-    <div class="top-right">
-      <button class="icon-btn" aria-label="Notifications">
-        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 19.5h14c-1.5-2-2-3.2-2-7.5a5 5 0 0 0-10 0c0 4.3-.5 5.5-2 7.5Z"/><path d="M11 22c.6 1.5 1.4 2 3 2s2.4-.5 3-2"/></svg>
-      </button>
-      <button class="icon-btn" aria-label="Search">
-        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m19 19 7 7"/></svg>
-      </button>
-    </div>
   </header>
 
+  <!-- ===== My profile ===== -->
   <section id="mainProfile">
     <div class="profile-head">
       <div class="heading-copy">
@@ -33,10 +29,10 @@
       </div>
       <div class="avatar-holder">
         <div class="avatar" id="myAvatar">
-          <svg viewBox="0 0 100 100" fill="#102642"><circle cx="50" cy="31" r="19"/><path d="M12 100c1-24 15-38 38-38s37 14 38 38z"/></svg>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="31" r="19"/><path d="M12 100c1-24 15-38 38-38s37 14 38 38z"/></svg>
         </div>
         <label class="camera" for="photoInput" title="Change profile picture">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#05090e" stroke-width="1.8"><path d="M3 7h4l2-2h6l2 2h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 7h4l2-2h6l2 2h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
         </label>
         <input id="photoInput" type="file" accept="image/*">
       </div>
@@ -45,41 +41,47 @@
     <div class="content">
       <section>
         <h2 class="section-title">About Me</h2>
-        <textarea class="about-area" placeholder="Write something about yourself!"></textarea>
+        <textarea class="field field-large" placeholder="Write something about yourself!"></textarea>
       </section>
-      <section class="interests-section">
+
+      <section>
         <h2 class="section-title">My Interests</h2>
-        <textarea class="interest-area" placeholder="Anything interesting or fun?"></textarea>
+        <textarea class="field field-small" placeholder="Anything interesting or fun?"></textarea>
       </section>
+
       <hr class="separator">
-      <section class="search-section">
+
+      <section>
         <h2 class="section-title">Find Students</h2>
         <div class="search-box">
+          <svg class="icon" viewBox="0 0 28 28"><circle cx="11" cy="11" r="7.5"/><path d="m17 17 8 8"/></svg>
           <input id="studentSearch" type="search" placeholder="Anyone you know?">
-          <svg viewBox="0 0 28 28" fill="none" stroke="#05090e" stroke-width="2.4"><circle cx="11" cy="11" r="7.5"/><path d="m17 17 8 8"/></svg>
         </div>
       </section>
-      <section class="friends-section">
+
+      <section>
         <h2 class="section-title">Friends</h2>
         <div class="friend-row" id="friendRow" data-name="Student Profile">
           <div class="friend-avatar">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#05090e" stroke-width="2"><circle cx="24" cy="13" r="9"/><path d="M7 44v-5c0-8 7-13 17-13s17 5 17 13v5"/></svg>
+            <svg class="icon" viewBox="0 0 48 48"><circle cx="24" cy="13" r="9"/><path d="M7 44v-5c0-8 7-13 17-13s17 5 17 13v5"/></svg>
           </div>
           <div class="friend-info">
             <strong>Student Profile</strong>
             <span>ID: ********</span>
           </div>
-          <button class="view-button" id="viewFriend">View</button>
+          <button class="btn" id="viewFriend">View</button>
         </div>
         <p id="noResults" class="no-results hidden">No students found.</p>
       </section>
     </div>
   </section>
 
-  <section id="studentProfile" class="other-profile hidden">
+  <!-- ===== A friend's profile (hidden until "View" is pressed) ===== -->
+  <section id="studentProfile" class="hidden">
     <button class="icon-btn back" id="backButton" aria-label="Back">
-      <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 14H5m8-8-8 8 8 8"/></svg>
+      <svg class="icon" viewBox="0 0 28 28"><path d="M23 14H5m8-8-8 8 8 8"/></svg>
     </button>
+
     <div class="profile-head">
       <div class="heading-copy">
         <h1>Student Profile</h1>
@@ -88,34 +90,45 @@
       </div>
       <div class="avatar-holder">
         <div class="avatar">
-          <svg viewBox="0 0 100 100" fill="#102642"><circle cx="50" cy="31" r="19"/><path d="M12 100c1-24 15-38 38-38s37 14 38 38z"/></svg>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="31" r="19"/><path d="M12 100c1-24 15-38 38-38s37 14 38 38z"/></svg>
         </div>
         <span class="camera">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#05090e" stroke-width="1.8"><path d="M3 7h4l2-2h6l2 2h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 7h4l2-2h6l2 2h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
         </span>
       </div>
     </div>
+
     <div class="content">
       <section>
         <h2 class="section-title">About Me</h2>
-        <div class="about-area" style="overflow:auto;"> </div>
+        <div class="field field-large"></div>
       </section>
-      <section class="interests-section">
+
+      <section>
         <h2 class="section-title">My Interests</h2>
-        <div class="interest-area" style="overflow:auto;"> </div>
+        <div class="field field-small"></div>
       </section>
-      <button class="add-button" id="addFriend">Add friend</button>
+
+      <button class="btn add-button" id="addFriend">Add friend</button>
     </div>
   </section>
 
+  <!-- Bottom menu: home, calendar, messages -->
   <nav class="bottom-nav" aria-label="Main navigation">
-    <button class="icon-btn" id="homeBtn" aria-label="Home"><svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m4 16 15-12 15 12v18H23V23h-8v11H4z"/></svg></button>
-    <button class="icon-btn" aria-label="Calendar"><svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="7" width="28" height="27" rx="3"/><path d="M12 3v8m14-8v8M5 14h28M12 20h3m7 0h3m-13 7h3m7 0h3"/></svg></button>
-    <button class="icon-btn" aria-label="Messages"><svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m34 5-13 29-5-13L3 15z"/><path d="M16 21 34 5"/></svg></button>
-    <button class="icon-btn" aria-label="Explore"><svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="17" cy="17" r="13"/><path d="m27 27 8 8"/></svg></button>
+    <button class="icon-btn" aria-label="Home">
+      <svg class="icon" viewBox="0 0 38 38"><path d="m4 16 15-12 15 12v18H23V23h-8v11H4z"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Calendar">
+      <svg class="icon" viewBox="0 0 38 38"><rect x="5" y="7" width="28" height="27" rx="3"/><path d="M12 3v8m14-8v8M5 14h28M12 20h3m7 0h3m-13 7h3m7 0h3"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Messages">
+      <svg class="icon" viewBox="0 0 38 38"><path d="m34 5-13 29-5-13L3 15z"/><path d="M16 21 34 5"/></svg>
+    </button>
   </nav>
+
 </main>
 
+<script src="nav.js"></script>
 <script src="Profile.js"></script>
 </body>
 </html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messages</title>
+<link rel="stylesheet" href="messages.css">
+  <link rel="stylesheet" href="app-unify.css">
+  <link rel="stylesheet" href="bars.css">
+</head>
+<body>
+<main class="phone">
+
+  <!-- Top bar: only the profile icon -->
+  <header class="top" id="topBar">
+    <button class="icon-btn" aria-label="Profile" id="profileBtn">
+      <svg class="icon person-icon" viewBox="0 0 28 34">
+        <circle cx="14" cy="8" r="6.2"/><path d="M3 32v-3.2c0-6 4.7-9.2 11-9.2s11 3.2 11 9.2V32z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- ===== List of conversations ===== -->
+  <section id="listView">
+    <h1 class="page-title">Messages</h1>
+    <div class="toolbar">
+      <input id="chatSearch" type="search" placeholder="Search students">
+    </div>
+    <div class="chat-list" id="chatList"><!-- filled by messages.js --></div>
+    <p class="no-results hidden" id="noResults">No conversations found.</p>
+  </section>
+
+  <!-- ===== One conversation (hidden until a chat is opened) ===== -->
+  <section id="chatView" class="hidden">
+    <header class="chat-head">
+      <button class="icon-btn back" id="backButton" aria-label="Back">
+        <svg class="icon" viewBox="0 0 28 28"><path d="M23 14H5m8-8-8 8 8 8"/></svg>
+      </button>
+      <div class="chat-avatar" id="chatAvatar"></div>
+      <div>
+        <strong id="chatName"></strong>
+        <span id="chatFaculty"></span>
+      </div>
+    </header>
+
+    <div class="chat-body" id="chatBody"><!-- filled by messages.js --></div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <input id="messageInput" type="text" placeholder="Write a message..." aria-label="Message">
+      <button class="btn" type="submit" aria-label="Send">
+        <svg class="icon" viewBox="0 0 38 38"><path d="m34 5-13 29-5-13L3 15z"/><path d="M16 21 34 5"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Bottom menu: home, calendar, messages -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
+    <button class="icon-btn" aria-label="Home">
+      <svg class="icon" viewBox="0 0 38 38"><path d="m4 16 15-12 15 12v18H23V23h-8v11H4z"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Calendar">
+      <svg class="icon" viewBox="0 0 38 38"><rect x="5" y="7" width="28" height="27" rx="3"/><path d="M12 3v8m14-8v8M5 14h28M12 20h3m7 0h3m-13 7h3m7 0h3"/></svg>
+    </button>
+    <button class="icon-btn active" aria-label="Messages" aria-current="page">
+      <svg class="icon" viewBox="0 0 38 38"><path d="m34 5-13 29-5-13L3 15z"/><path d="M16 21 34 5"/></svg>
+    </button>
+  </nav>
+
+</main>
+
+<script src="nav.js"></script>
+<script src="messages.js"></script>
+<script src="app-unify.js"></script>
+</body>
+</html>

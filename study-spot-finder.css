@@ -15,21 +15,24 @@ body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  padding: 24px 0;
+  align-items: flex-start;
+  padding: 20px;
 }
 
 /* Phone-style frame: looks like a phone on desktop, full screen on a real phone */
 .phone {
-  width: 100%;
-  max-width: 400px;
-  min-height: 760px;
+  width: 360px;
+  height: 780px;
   background: var(--sky);
   border-radius: 32px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  padding: 16px 16px 96px;
+  padding: 16px 16px 16px;
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
 }
+.phone::-webkit-scrollbar { display: none; }
 
 /* General icon button styling */
 .icon-btn {
@@ -210,35 +213,21 @@ body {
 .detail-card h1 { font-size: 26px; margin-bottom: 18px; }
 .detail-card li { margin: 0 0 14px 18px; font-weight: bold; font-size: 15px; }
 
-/* Bottom navigation bar */
+/* Bottom navigation bar: floating pill (same as styleAnn.css) */
 .bottom-nav {
-  position: absolute;
-  height: 80px;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-top: 1px solid rgba(255,255,255,.85);
-  border-radius: 28px 28px 0 0;
-  background: rgba(255,255,255,.12);
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  padding: 0 12px;
+  position: sticky; bottom: 16px; z-index: 5; margin-top: 16px;
+  height: 68px; padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 999px;
+  background: #e8ecf5;
+  box-shadow: 0 6px 20px rgba(20, 27, 52, .15);
+  display: flex; align-items: center; justify-content: space-evenly;
 }
+.bottom-nav button { width: 52px; height: 52px; border-radius: 50%; transition: background .2s; }
+.bottom-nav svg { width: 32px; height: 32px; }
+.bottom-nav button:hover { background: rgba(58, 97, 153, .12); transform: none; opacity: 1; }
+.bottom-nav button.active { background: rgba(58, 97, 153, .18); color: #3a6199; }
 
-/* Bottom navigation icons */
-.bottom-nav button {
-  width: 48px;
-  height: 48px;
-}
+/* Search + notification bar removed from the top right */
+.top-right { display: none; }
 
-.bottom-nav svg {
-  width: 37px;
-  height: 37px;
-}
-
-/* Real phone: remove the frame */
-@media (max-width: 440px) {
-  body { padding: 0; background: var(--sky); }
-  .phone { border-radius: 0; box-shadow: none; min-height: 100vh; }
-}

@@ -1,60 +1,62 @@
+/* ==========================================================
+   Profile.js - used by student-profile.html
+   ========================================================== */
 
-  const mainProfile = document.getElementById('mainProfile');
-  const studentProfile = document.getElementById('studentProfile');
-  const viewFriendButton = document.getElementById('viewFriend');
-  const backButton = document.getElementById('backButton');
-  const addFriendButton = document.getElementById('addFriend');
-  const photoInput = document.getElementById('photoInput');
-  const myAvatar = document.getElementById('myAvatar');
-  const studentSearch = document.getElementById('studentSearch');
-  const friendRow = document.getElementById('friendRow');
-  const noResults = document.getElementById('noResults');
-  const homeBtn = document.getElementById("homeBtn");
-  const profileBtn = document.getElementById("profileBtn");
+/* ---------- 1. ELEMENTS ---------- */
+const phone          = document.querySelector('.phone');       // the scrolling phone screen
+const mainProfile    = document.getElementById('mainProfile');   // my profile
+const studentProfile = document.getElementById('studentProfile'); // a friend's profile
+const viewFriend     = document.getElementById('viewFriend');  // "View" button
+const backButton     = document.getElementById('backButton');  // arrow on the friend's profile
+const addFriend      = document.getElementById('addFriend');   // "Add friend" button
+const photoInput     = document.getElementById('photoInput');  // hidden file field
+const myAvatar       = document.getElementById('myAvatar');    // my round photo
+const studentSearch  = document.getElementById('studentSearch'); // "Find Students" field
+const friendRow      = document.getElementById('friendRow');   // the friend card
+const noResults      = document.getElementById('noResults');   // "No students found."
+const profileBtn     = document.getElementById('profileBtn');  // top bar: profile
 
-  viewFriendButton.addEventListener('click', () => {
-    mainProfile.classList.add('hidden');
-    studentProfile.classList.remove('hidden');
-  });
+/* ---------- 2. SWITCH BETWEEN MY PROFILE AND A FRIEND'S ---------- */
+function showProfile(showFriend) {
+  mainProfile.classList.toggle('hidden', showFriend);     // hide mine when showing the friend's
+  studentProfile.classList.toggle('hidden', !showFriend); // and the other way round
+  phone.scrollTop = 0;                                    // start at the top of the page
+}
 
-  backButton.addEventListener('click', () => {
-    studentProfile.classList.add('hidden');
-    mainProfile.classList.remove('hidden');
-  });
+viewFriend.addEventListener('click', () => showProfile(true));
+backButton.addEventListener('click', () => showProfile(false));
 
-  addFriendButton.addEventListener('click', () => {
-    addFriendButton.textContent = 'Request sent';
-    addFriendButton.disabled = true;
-    addFriendButton.style.opacity = '.75';
-  });
-
-  photoInput.addEventListener('change', (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      myAvatar.innerHTML = '';
-      const image = document.createElement('img');
-      image.src = reader.result;
-      image.alt = 'Profile picture';
-      myAvatar.appendChild(image);
-    };
-    reader.readAsDataURL(file);
-  });
-
-  studentSearch.addEventListener('input', () => {
-    const query = studentSearch.value.trim().toLowerCase();
-    const matches = friendRow.dataset.name.toLowerCase().includes(query);
-    friendRow.classList.toggle('hidden', !matches);
-    noResults.classList.toggle('hidden', matches);
-  });
-
-  homeBtn.addEventListener("click", function () {
-    window.location.href = "home.html";
+/* ---------- 3. ADD FRIEND ---------- */
+addFriend.addEventListener('click', () => {
+  addFriend.textContent = 'Request sent';
+  addFriend.disabled = true;                              // the grey look comes from the CSS
 });
 
-if (profileBtn) {
-    profileBtn.addEventListener("click", function () {
-        window.location.href = "student-profile.html";
-    });
-}
+/* ---------- 4. CHANGE PROFILE PHOTO ---------- */
+photoInput.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+  if (!file) return;                                      // nothing was chosen
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    const image = document.createElement('img');
+    image.src = reader.result;
+    image.alt = 'Profile picture';
+    myAvatar.replaceChildren(image);                      // replaces the silhouette with the photo
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ---------- 5. FIND STUDENTS ---------- */
+studentSearch.addEventListener('input', () => {
+  const query = studentSearch.value.trim().toLowerCase();
+  const matches = friendRow.dataset.name.toLowerCase().includes(query);
+  friendRow.classList.toggle('hidden', !matches);         // hide the card if it does not match
+  noResults.classList.toggle('hidden', matches);          // show the message instead
+});
+
+/* ---------- 6. NAVIGATION ---------- */
+/* The bottom menu (home, calendar, messages) is handled by nav.js */
+profileBtn.addEventListener('click', () => {
+  window.location.href = 'student-profile.html';
+});

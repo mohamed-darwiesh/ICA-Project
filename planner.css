@@ -40,6 +40,31 @@ svg { display: block; }
   position: relative;
 }
 
+/* Keep the shell stationary and scroll only the page content between the bars. */
+body[data-page] > .app {
+  height: 780px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+body[data-page] > .app > .topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 68px;
+}
+body[data-page] > .app > main {
+  position: absolute;
+  inset: 68px 0 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 110px;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+body[data-page] > .app > main::-webkit-scrollbar { display: none; }
+
 /* ---------- top bar ---------- */
 .topbar {
   background: var(--header);
@@ -244,8 +269,11 @@ dialog .btn { height: 40px; }
 @media (min-width: 600px) {
   :root { --col: 560px; }
   body { padding: 24px 0; }
-  .app { border-radius: 32px; overflow: hidden; min-height: calc(100dvh - 48px); box-shadow: 0 10px 40px rgba(27, 43, 75, .15); }
-  .bottomnav { bottom: 40px; }
+  body[data-page] > .app { height: 780px; min-height: 0; }
+}
+
+@media (max-height: 780px) {
+  body[data-page] > .app { height: 100dvh; }
 }
 
 @media (prefers-reduced-motion: reduce) {

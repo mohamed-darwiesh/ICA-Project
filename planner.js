@@ -108,7 +108,7 @@ function renderShell() {
   const items = [
     { href: "home.html", icon: ICONS.home, label: "Home", key: "home" },
     { href: "study-planner.html", icon: ICONS.calendar, label: "Study Planner", key: "planner" },
-    { href: "announcements.html", icon: ICONS.send, label: "Announcements", key: "announcements" },
+    { href: "messages.html", icon: ICONS.send, label: "Messages", key: "messages" },
     { href: "search.html", icon: ICONS.search, label: "Search", key: "search" },
   ];
   document.getElementById("bottomnav").innerHTML = items
