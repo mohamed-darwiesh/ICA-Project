@@ -47,3 +47,29 @@
   background: rgba(58, 97, 153, .18);
   color: #3a6199;
 }
+
+/* Center each page frame in the browser without changing its contents. */
+html { min-height: 100%; }
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 20px 0;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center !important;
+}
+@media (max-height: 820px) {
+  body { padding-top: 0; padding-bottom: 0; }
+}
+
+/* Anchor the outer phone frame to the viewport center across every page. */
+body > .phone,
+body > .app,
+body > main.app {
+  position: fixed !important;
+  top: 50%;
+  left: 50%;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+}
