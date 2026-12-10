@@ -99,7 +99,7 @@ if (nameEl) {
 const homeBtn = document.getElementById("homeBtn");
 
 homeBtn.addEventListener("click", function () {
-    window.location.href = "index.html";
+    window.location.href = "home.html";
 });
 
 const profileBtn = document.getElementById("profileBtn");
