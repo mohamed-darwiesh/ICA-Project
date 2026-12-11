@@ -84,3 +84,66 @@ body > main.app > .overlay { position: absolute; inset: 0; }
   body { padding-top: 0; padding-bottom: 0; }
   body > .phone, body > .app, body > main.app { height: 100dvh; min-height: 100dvh; }
 }
+
+
+/* Budget: fixed frame bars with an independent, scrollable expense list. */
+body > main.app.budget-page {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+}
+body > main.app.budget-page > .budget-scroll {
+  position: absolute;
+  inset: 68px 0 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 16px 20px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+body > main.app.budget-page > .budget-scroll::-webkit-scrollbar,
+body > .marketplace-page > .market-scroll::-webkit-scrollbar { display: none; }
+body > main.app.budget-page > .top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+}
+body > main.app.budget-page > .bottom-nav {
+  position: absolute !important;
+  inset: auto 16px 14px;
+  z-index: 30;
+}
+
+/* Marketplace: profile and search controls stay visible while product cards scroll. */
+body > .marketplace-page {
+  overflow: hidden;
+}
+body > .marketplace-page > .top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+}
+body > .marketplace-page > .toolbar {
+  position: absolute;
+  top: 68px;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  box-sizing: border-box;
+}
+body > .marketplace-page > .market-scroll {
+  position: absolute;
+  inset: 138px 0 92px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+body > .marketplace-page > .bottom-nav {
+  position: absolute !important;
+  inset: auto 16px 14px;
+  z-index: 30;
+}
