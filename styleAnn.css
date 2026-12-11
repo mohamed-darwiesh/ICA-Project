@@ -84,7 +84,7 @@ svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-lineca
   overflow-y: auto; scrollbar-width: none;
 }
 .content::-webkit-scrollbar { display: none; }
-.toolbar { display: flex; justify-content: space-between; align-items: center; margin: 6px -10px 0; }
+.toolbar { display: flex; justify-content: flex-end; align-items: center; margin: 6px -10px 0; }
 h1 { font-size: 28px; font-weight: 700; margin: 8px 0 18px; }
 
 .toolbar svg { stroke-width: 1.8; }
