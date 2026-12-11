@@ -231,3 +231,11 @@ body {
 /* Search + notification bar removed from the top right */
 .top-right { display: none; }
 
+
+/* Let the blue profile header fill the rounded top of the phone frame. */
+.phone > .top.blue-top {
+  width: calc(100% + 32px);
+  margin: -16px -16px 0;
+  padding: 8px 20px !important;
+  border-radius: 32px 32px 0 0;
+}

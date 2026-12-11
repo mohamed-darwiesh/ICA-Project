@@ -73,3 +73,31 @@ body > main.app {
   margin: 0 !important;
   transform: translate(-50%, -50%) !important;
 }
+
+/* Matching profile header band and button on the requested pages. */
+.blue-top {
+  background: #aacfe9 !important;
+  display: flex;
+  align-items: center;
+}
+.blue-top [aria-label="Profile"] {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #1b2a4e;
+}
+.blue-top [aria-label="Profile"] svg,
+.blue-top .person-icon {
+  width: 29px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

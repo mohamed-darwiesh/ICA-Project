@@ -98,7 +98,7 @@ function renderShell() {
   const page = document.body.dataset.page;
 
   document.getElementById("topbar").innerHTML = `
-    <a class="icon-btn profile" href="profile.html" aria-label="Profile">${ICONS.profile}</a>
+    <a class="icon-btn profile" href="student-profile.html" aria-label="Profile">${ICONS.profile}</a>
     <div class="pill">
       <a class="icon-btn" href="notifications.html" aria-label="Notifications">${ICONS.bell}</a>
       <a class="icon-btn" href="search.html" aria-label="Search">${ICONS.search}</a>
