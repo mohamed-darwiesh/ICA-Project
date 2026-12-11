@@ -101,3 +101,59 @@ body > main.app {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Keep the Planner and Carpooling bottom bars identical to the shared nav. */
+body[data-page] > .app > .bottomnav,
+body > main.app.carpool-app > .bottom-nav {
+  position: absolute !important;
+  left: 16px !important;
+  right: 16px !important;
+  bottom: 14px !important;
+  width: auto !important;
+  height: 68px !important;
+  min-height: 68px !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-evenly !important;
+  border: 1px solid rgba(255, 255, 255, .9) !important;
+  border-radius: 999px !important;
+  background: #e8ecf5 !important;
+  box-shadow: 0 6px 20px rgba(20, 27, 52, .15) !important;
+  transform: none !important;
+  z-index: 30 !important;
+}
+
+body[data-page] > .app > .bottomnav > a,
+body > main.app.carpool-app > .bottom-nav > .nav-button {
+  flex: 0 0 52px !important;
+  width: 52px !important;
+  height: 52px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #1b2a4e !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  position: relative;
+  z-index: 1;
+}
+
+body[data-page] > .app > .bottomnav > a[aria-current="page"],
+body > main.app.carpool-app > .bottom-nav > .nav-button.active {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #1b2a4e !important;
+}
+
+body[data-page] > .app > .bottomnav > a > svg,
+body > main.app.carpool-app > .bottom-nav > .nav-button > svg {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+body > main.app.carpool-app > .bottom-nav::before {
+  display: none !important;
+}

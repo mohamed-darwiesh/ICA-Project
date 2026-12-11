@@ -238,8 +238,10 @@ textarea.input { min-height: 92px; resize: vertical; }
   display: grid; place-items: center;
   transition: background .15s;
 }
-.bottomnav a:hover { background: rgba(27, 43, 75, .06); }
-.bottomnav a[aria-current="page"] { background: var(--header); }
+@media (hover: hover) {
+  .bottomnav a:hover { background: rgba(27, 43, 75, .06); }
+}
+.bottomnav a[aria-current="page"] { background: transparent; }
 .bottomnav svg { width: 38px; height: 38px; }
 
 /* ---------- toast + dialog ---------- */
