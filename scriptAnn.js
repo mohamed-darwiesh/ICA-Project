@@ -1,4 +1,4 @@
-/* Announcements feature. Owner: Youssef Ahmed (ID: ________) */
+/* Announcements feature. Owner: Youssef Ahmed (ID: 19006159) */
 
 // ---- Data (swap for a fetch() later if your team adds a backend) ----
 const announcements = [
