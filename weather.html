@@ -132,6 +132,17 @@
     .alert p { font-size: 13px; }
     #unavailable { background: var(--sky); }
 
+    /* Logo on the right side of the top header */
+    .top::after, .topbar::after, .top-bar::after {
+    content: "";
+    flex: 0 0 auto;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    background: url("images/logo.png") center / contain no-repeat;
+    pointer-events: none;
+}
+
   </style>
   <link rel="stylesheet" href="bars.css">
 </head>
