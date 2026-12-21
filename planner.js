@@ -182,9 +182,24 @@ function initPlanner() {
   render();
 }
 
+// Use the device's local date for task deadlines.
+function plannerToday() {
+  const now = new Date();
+  return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0")
+    + "-" + String(now.getDate()).padStart(2, "0");
+}
+
+function isPlannerDateAllowed(date) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= plannerToday();
+}
+
 /* ---------- Add Task + Edit Task pages ---------- */
 function initForm(mode) {
   const form = document.getElementById("taskForm");
+  const dateInput = form.elements.date;
+  const refreshMinimum = () => { dateInput.min = plannerToday(); };
+  refreshMinimum();
+  dateInput.addEventListener("focus", refreshMinimum);
   const tasks = loadTasks();
   let editing = null;
 
@@ -211,8 +226,9 @@ function initForm(mode) {
     const date = form.elements.date.value;
     setError("title", title ? "" : "Enter a task title.");
     setError("type", type ? "" : "Choose a task type.");
-    setError("date", date ? "" : "Pick a due date.");
-    return Boolean(title && type && date);
+    refreshMinimum();
+    setError("date", !date ? "Pick a due date." : isPlannerDateAllowed(date) ? "" : "Choose today or a future date.");
+    return Boolean(title && type && isPlannerDateAllowed(date));
   }
 
   // Clear an error as soon as the person fixes it
@@ -221,7 +237,7 @@ function initForm(mode) {
       const name = f.dataset.field;
       if (name === "title" && form.elements.title.value.trim()) setError("title", "");
       if (name === "type" && form.querySelector('input[name="type"]:checked')) setError("type", "");
-      if (name === "date" && form.elements.date.value) setError("date", "");
+      if (name === "date" && isPlannerDateAllowed(form.elements.date.value)) setError("date", "");
     });
   });
 
